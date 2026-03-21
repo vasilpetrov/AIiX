@@ -220,7 +220,7 @@ impl FileSystem {
             "/etc/config.txt".to_string(),
             File {
                 name: "/etc/config.txt".to_string(),
-                data: b"kernel_version=1.0.5\narchitecture=x86_64\nboot_mode=uefi\nshell=aish\n"
+                data: b"kernel_version=1.0.6\narchitecture=x86_64\nboot_mode=uefi\nshell=aish\n"
                     .to_vec(),
                 mode: S_IFREG | DEFAULT_FILE_MODE,
                 uid: ROOT_UID,
@@ -235,7 +235,7 @@ impl FileSystem {
 
         fs.files.insert("/etc/motd".to_string(), File {
             name: "/etc/motd".to_string(),
-            data: b"================================================\n   _    ___ ___ ___  __  __ \n  /_\\  |_ _|_ _/ _ \\|  \\/  |\n / _ \\  | | | | (_) | |\\/| |\n/_/ \\_\\|___|___\\___/|_|  |_|\n================================================\nThis is AIiX, fully vibecoded OS in rust. TY Linus!\n================================================\n\n      \\   /\n       .-.\n    --(   )--\n       `-'\n      /   \\\n     AIiX v1.0.5\n\nType 'help' for available commands.\nHave fun exploring!\n".to_vec(),
+            data: b"================================================\n   _    ___ ___ ___  __  __ \n  /_\\  |_ _|_ _/ _ \\|  \\/  |\n / _ \\  | | | | (_) | |\\/| |\n/_/ \\_\\|___|___\\___/|_|  |_|\n================================================\nThis is AIiX, fully vibecoded OS in rust. TY Linus!\n================================================\n\n      \\   /\n       .-.\n    --(   )--\n       `-'\n      /   \\\n     AIiX v1.0.6\n\nType 'help' for available commands.\nHave fun exploring!\n".to_vec(),
             mode: S_IFREG | DEFAULT_FILE_MODE,
             uid: ROOT_UID,
             gid: ROOT_GID,

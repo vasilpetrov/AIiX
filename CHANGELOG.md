@@ -5,6 +5,50 @@ All notable changes to AIiX will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.6] - 2025-03-21
+
+### Fixed
+- **Critical LS bug** - `ls` command was showing file contents instead of filenames
+  - Fixed filename extraction to use `entry.name` instead of `entry.data`
+  - Fixed sorting to use `a.name.cmp(&b.name)` instead of `a.data.cmp(&b.data)`
+  - Fixed file size calculation to use `entry.data.len()` instead of uninitialized `entry.size`
+- **Serial port I/O** - Restored inline assembly that was commented out due to cross-compilation issues
+  - Fixed x86_64 assembly syntax for I/O port operations
+  - Serial debug output now works (shows 'X' on boot)
+- **Doom module cleanup** - Complete removal of Doom game integration
+  - Removed `src/doom/` directory and all doom-related code
+  - Removed doom-specific hardware drivers (keyboard.rs, vga_graphics.rs)
+
+### Added
+- **Version control system** - Git repository with proper branch strategy
+  - `master` branch for stable releases
+  - `develop` branch for integration
+  - `feature/*`, `fix/*`, `release/*` branch naming convention
+  - Git workflow documentation and helper scripts
+- **Test files** - Pre-populated filesystem with sample data for command testing
+
+### Changed
+- **Kernel build** - Now 437,248 bytes with all fixes applied
+- **Serial output** - Kernel boot messages visible through COM1 serial port
+- **Filesystem** - Clean state without doom dependencies
+
+### Technical Details
+- All source code now under version control with comprehensive .gitignore
+- Builds successfully for x86_64-unknown-none target
+- UEFI boot working with serial console output
+- Shell commands functional with proper filesystem interaction
+
+## [1.0.5] - 2025-03-20
+
+### Added
+- **Complete AIiX system** - Initial Git commit with full functionality
+- **x86_64 port** - UEFI boot support with serial and VGA console
+- **ARM64 support** - Raspberry Pi 4 compatibility
+- **Full shell** - 20+ commands including grep, tail, wc, diff, sort, uniq
+- **Access control** - User/group permissions with POSIX compliance
+- **BTRFS filesystem** - Advanced filesystem implementation
+- **Kernel infrastructure** - IPC, scheduler, syscalls, memory management
+
 ## [1.0.2] - 2025-03-20
 
 ### Fixed

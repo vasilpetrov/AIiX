@@ -691,7 +691,7 @@ fn sys_get_sock_opt(regs: &mut SyscallRegisters) {
         .unwrap();
 
     // Get current option length if provided
-    let mut optlen = if !optlen_ptr.is_null() {
+    let optlen = if !optlen_ptr.is_null() {
         unsafe { *optlen_ptr as usize }
     } else {
         0

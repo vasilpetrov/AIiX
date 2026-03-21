@@ -21,5 +21,5 @@ strings x86_64_port/target/x86_64-unknown-none/release/kernel.flat | grep "kerne
 
 echo ""
 echo "=== Version Verification Complete ==="
-echo "Expected: AIiX v1.0.9 'Network on Steroids'"
-echo "Expected: kernel_version=1.0.9"
+echo "Expected: AIiX v1.0.10 'Bugfixes & Stability'"
+echo "Expected: kernel_version=1.0.10"

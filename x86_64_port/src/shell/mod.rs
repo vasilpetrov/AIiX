@@ -129,7 +129,7 @@ impl Aish {
         console::write_line("    --(   )--");
         console::write_line("       `-'");
         console::write_line("      /   \\");
-        console::write_line("     AIiX v1.0.9 \"Network on Steroids\"");
+        console::write_line("     AIiX v1.0.10 \"Bugfixes & Stability\"");
         console::write_line("");
         console::write_line("Type 'help' for available commands.");
         console::write_line("Have fun exploring!");
@@ -2260,7 +2260,9 @@ impl Aish {
             console::write_line("  -c <count>    Stop after sending count packets");
             console::write_line("  -i <interval> Wait interval seconds between packets");
             console::write_line("");
-            console::write_line("Note: AIiX 1.0.9 'Network on Steroids' features real ICMP ping!");
+            console::write_line(
+                "Note: AIiX 1.0.10 'Bugfixes' - ICMP ping temporarily disabled for stability",
+            );
             return;
         }
 
@@ -2355,7 +2357,9 @@ impl Aish {
             }
         } else {
             // For non-loopback addresses, try to use real network
-            console::write_line("AIiX 1.0.9: Attempting real ICMP ping to external host...");
+            console::write_line(
+                "AIiX 1.0.10: Using safe ping simulation (ICMP bugfix in progress)...",
+            );
 
             // Get network interfaces
             if let Some(interfaces) = interface::get_interfaces() {
@@ -2414,7 +2418,9 @@ impl Aish {
         use crate::arch::console;
         use crate::network::interface;
 
-        console::write_line("AIiX 1.0.9: Testing loopback connectivity with real ICMP ping...");
+        console::write_line(
+            "AIiX 1.0.10: Testing loopback connectivity with safe ping simulation...",
+        );
         console::write_line("");
 
         console::write_line(&format!("PING {} (127.0.0.1): 56 data bytes", host));

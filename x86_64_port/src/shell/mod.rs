@@ -8461,7 +8461,7 @@ impl Aish {
             return;
         }
 
-        let mut show_all = args.is_empty(); // Default to -s if no args
+        let mut show_all = false;
         let mut show_kernel_name = false;
         let mut show_nodename = false;
         let mut show_kernel_release = false;
@@ -8521,7 +8521,7 @@ impl Aish {
             output.push(String::from("1.0.7"));
         }
         if show_all || show_kernel_version {
-            output.push(String::from("#1 SMP AIiX x86_64"));
+            output.push(String::from("#1 SMP AIiX"));
         }
         if show_all || show_machine {
             output.push(String::from("x86_64"));

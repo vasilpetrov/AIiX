@@ -47,7 +47,23 @@ AIiX/
 └── README_X86_64.md     # x86_64 specific documentation
 ```
 
-## 🎯 Current Status: v1.0.8
+## 🚀 Quick Start
+
+```bash
+# Run AIiX with auto-reboot (default)
+./quick_demo.sh
+
+# Run once and exit
+./quick_demo.sh --single-boot
+
+# Clean rebuild and verify version
+./quick_demo.sh --clean --verify-only
+
+# Show help
+./quick_demo.sh --help
+```
+
+## 🎯 Current Status: v1.0.9 "Network on Steroids"
 
 ### ✅ Working Features
 - **Boot**: UEFI bootloader with serial debug output
@@ -58,11 +74,14 @@ AIiX/
 - **VGA Output**: Text mode console display
 - **Timer**: PIT timer for basic timing
 
-### 🔧 Recent Features (v1.0.8)
-- **Network Stack**: Basic networking with loopback interface (lo)
-- **ifconfig Command**: Display network interface configuration
-- **Enhanced Ping**: Real network stack integration for loopback
-- **Network Initialization**: Graceful handling of PCI failures
+### 🔧 Recent Features (v1.0.9 "Network on Steroids")
+- **Enhanced Network Stack**: DNS resolution, ARP support, ICMP/ping protocol
+- **Socket Timeouts**: Non-blocking sockets and timeout support
+- **DNS Resolver**: Hostname resolution with local cache
+- **ARP Cache**: MAC address resolution and caching
+- **Real ICMP Ping**: Actual ICMP echo request/response implementation
+- **Network Testing**: Comprehensive `nettest` command with subcommands
+- **Network Commands**: `arp`, enhanced `ping` with DNS, network diagnostics
 
 ## 🛠️ Development
 

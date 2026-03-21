@@ -48,11 +48,12 @@ if [ "$SINGLE_BOOT" = true ]; then
     echo "Starting QEMU (AIiX OS)..."
     echo ""
     
-    # Run QEMU once
+    # Run QEMU once with network support
     qemu-system-x86_64 \
       -bios /usr/share/ovmf/OVMF.fd \
       -drive format=raw,file=uefi_boot.img \
-      -net none \
+      -netdev user,id=net0 \
+      -device e1000,netdev=net0,mac=52:54:00:12:34:56 \
       -serial mon:stdio \
       -nographic \
       -device isa-debug-exit,iobase=0x501,iosize=0x4 \
@@ -91,11 +92,12 @@ else
         echo "=== BOOT #$BOOT_COUNT ==="
         echo "Starting AIiX OS..."
         
-        # Run QEMU
+        # Run QEMU with network support
         qemu-system-x86_64 \
           -bios /usr/share/ovmf/OVMF.fd \
           -drive format=raw,file=uefi_boot.img \
-          -net none \
+          -netdev user,id=net0 \
+          -device e1000,netdev=net0,mac=52:54:00:12:34:56 \
           -serial mon:stdio \
           -nographic \
           -device isa-debug-exit,iobase=0x501,iosize=0x4 \

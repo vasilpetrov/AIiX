@@ -289,10 +289,20 @@ pub fn scan_bus() -> Vec<PciDevice> {
 /// Find all network devices on PCI bus
 pub fn find_network_devices() -> Vec<PciDevice> {
     let all_devices = scan_bus();
-    all_devices
+    crate::arch::console::write_line(&format!("Scanned {} total PCI devices", all_devices.len()));
+
+    let network_devices: Vec<PciDevice> = all_devices
         .into_iter()
         .filter(|dev| dev.is_network_controller())
-        .collect()
+        .collect();
+
+    crate::arch::console::write_line(&format!("Found {} network devices", network_devices.len()));
+
+    for dev in &network_devices {
+        crate::arch::console::write_line(&format!("  Network device: {}", dev));
+    }
+
+    network_devices
 }
 
 /// Print all PCI devices (for debugging)

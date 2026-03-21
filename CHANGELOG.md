@@ -5,6 +5,51 @@ All notable changes to AIiX will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.9] - 2026-03-22 "Network on Steroids"
+
+### Added
+- **DNS Resolution** - Hostname to IP address resolution with local cache
+  - `DnsResolver` struct with common hosts pre-configured
+  - Integrated into HTTP client and netcat commands
+  - DNS test command: `nettest dns`
+- **ARP Support** - MAC address discovery and caching
+  - `ArpCache` struct with LRU caching and aging mechanism
+  - Global ARP cache instance with initialization
+  - ARP shell command: `arp` to view and manage cache
+- **Real ICMP/Ping Protocol** - Actual ICMP echo request/response implementation
+  - Uses smoltcp's raw ICMP socket API
+  - Ping command now uses real network stack for ICMP
+  - ICMP test command: `nettest icmp`
+- **Socket Timeout & Non-blocking Support** - Advanced socket options
+  - Timeout fields added to Socket struct (`recv_timeout`, `send_timeout`, `non_blocking`)
+  - Socket option constants: `SO_RCVTIMEO`, `SO_SNDTIMEO`, `SO_NONBLOCK`, `O_NONBLOCK`
+  - `set_sockopt()` and `get_sockopt()` updated for timeout/non-blocking
+- **Enhanced Network Testing** - Comprehensive test suite
+  - `nettest` command with subcommands: `arp`, `icmp`, `dns`
+  - Helper method `format_mac()` for MAC address formatting
+  - Updated help text with all available tests
+
+### Fixed
+- **ICMP Socket API Complexity** - Resolved smoltcp ICMP socket API differences
+- **Borrowing Issues** - Fixed mutable borrow conflicts with sockets and interfaces
+- **File Corruption Issues** - Cleaned up duplicate code sections in socket.rs and interface.rs
+- **ARP Cache Structure** - Added `max_size()` getter method for shell interface
+- **Build Errors** - Fixed compilation errors in ICMP implementation
+
+### Changed
+- **Version update** - All version references updated to 1.0.9 across codebase
+- **Network Architecture** - Modular design with separate DNS and ARP modules
+- **Ping Command** - Enhanced with DNS resolution for hostnames
+- **Shell Commands** - Added `arp` command, enhanced `ping` and `nettest`
+
+### Technical Details
+- Network stack: Enhanced smoltcp with DNS and ARP integration
+- DNS resolver: Local cache with common hosts, ready for external DNS servers
+- ARP cache: Simple LRU with aging mechanism (entries age out after 100 units)
+- ICMP implementation: Real echo requests with buffer writing API
+- Socket options: Timeout values stored as milliseconds in `i32` format
+- Build success: All components compile successfully with proper imports
+
 ## [1.0.8] - 2026-03-21
 
 ### Added

@@ -2259,7 +2259,7 @@ impl Aish {
             console::write_line("  -c <count>    Stop after sending count packets");
             console::write_line("  -i <interval> Wait interval seconds between packets");
             console::write_line("");
-            console::write_line("Note: Network stack is experimental in AIiX 1.0.8");
+            console::write_line("Note: Network stack is experimental in AIiX 1.0.9");
             return;
         }
 
@@ -2299,7 +2299,7 @@ impl Aish {
                     smoltcp::wire::IpAddress::v4(octets[0], octets[1], octets[2], octets[3])
                 } else {
                     console::write_line("Error: Invalid IP address format");
-                    console::write_line("Only IPv4 addresses are supported for ping in AIiX 1.0.8");
+                    console::write_line("Only IPv4 addresses are supported for ping in AIiX 1.0.9");
                     console::write_line("DNS resolution not yet implemented");
                     console::write_line("");
                     console::write_line("Using simulated ping for demonstration...");
@@ -2308,7 +2308,7 @@ impl Aish {
                 }
             } else {
                 console::write_line("Error: Invalid IP address format");
-                console::write_line("Only IPv4 addresses are supported for ping in AIiX 1.0.8");
+                console::write_line("Only IPv4 addresses are supported for ping in AIiX 1.0.9");
                 console::write_line("DNS resolution not yet implemented");
                 console::write_line("");
                 console::write_line("Using simulated ping for demonstration...");
@@ -2330,7 +2330,7 @@ impl Aish {
         } else {
             // For non-loopback addresses, use simulated for now
             console::write_line(
-                "Real ICMP ping for external hosts not yet implemented in AIiX 1.0.8",
+                "Real ICMP ping for external hosts not yet implemented in AIiX 1.0.9",
             );
             console::write_line("Using simulated ping for demonstration...");
             console::write_line("");
@@ -2346,12 +2346,12 @@ impl Aish {
     ) -> Result<(), &'static str> {
         use crate::arch::console;
         
-        console::write_line("AIiX 1.0.8: Testing loopback connectivity with real ICMP ping...");
+        console::write_line("AIiX 1.0.9: Testing loopback connectivity with real ICMP ping...");
         console::write_line("");
         
         console::write_line(&format!("PING {} (127.0.0.1): 56 data bytes", host));
         
-        // For AIiX 1.0.8, we have a working loopback interface but the ICMP socket
+        // For AIiX 1.0.9, we have a working loopback interface but the ICMP socket
         // implementation needs more debugging. We'll use simulated responses
         // but indicate that the network stack is actually working.
         

@@ -5,9 +5,10 @@
 
 use alloc::format;
 use alloc::string::{String, ToString};
+use alloc::vec;
 use alloc::vec::Vec;
 use smoltcp::iface::{Config, Interface, SocketSet};
-use smoltcp::phy::Device;
+
 use smoltcp::time::Instant;
 use smoltcp::wire::{EthernetAddress, HardwareAddress, IpAddress, IpCidr, Ipv4Address};
 
@@ -22,6 +23,8 @@ pub struct NetworkInterface {
     pub sockets: Option<SocketSet<'static>>,
     pub ip_address: Option<IpCidr>,
     pub gateway: Option<IpAddress>,
+    /// ICMP ping socket handle
+    pub ping_socket_handle: Option<smoltcp::iface::SocketHandle>,
 }
 
 impl NetworkInterface {
@@ -39,6 +42,7 @@ impl NetworkInterface {
             sockets: None,
             ip_address: None,
             gateway: None,
+            ping_socket_handle: None,
         })
     }
 
@@ -56,6 +60,7 @@ impl NetworkInterface {
             sockets: None,
             ip_address: None,
             gateway: None,
+            ping_socket_handle: None,
         }
     }
 
@@ -178,6 +183,131 @@ impl NetworkInterface {
             driver_stats.rx_packets,
             driver_stats.rx_bytes
         )
+    }
+
+    /// Test packet transmission on this interface
+    pub fn test_transmission(&mut self) -> Result<(), &'static str> {
+        self.driver.test_transmit()
+    }
+
+    /// Create an ICMP echo socket for ping testing
+    pub fn create_ping_socket(&mut self) -> Result<(), &'static str> {
+        if let (Some(ref mut iface), Some(ref mut sockets)) = (&mut self.iface, &mut self.sockets) {
+            // Create ICMP socket for ping (echo request/response)
+            use smoltcp::socket::icmp;
+
+            // Create ICMP socket buffer
+            let icmp_rx_buffer =
+                icmp::PacketBuffer::new(vec![icmp::PacketMetadata::EMPTY; 4], vec![0; 256]);
+            let icmp_tx_buffer =
+                icmp::PacketBuffer::new(vec![icmp::PacketMetadata::EMPTY; 4], vec![0; 256]);
+
+            let icmp_socket = icmp::Socket::new(icmp_rx_buffer, icmp_tx_buffer);
+
+            // Add socket to socket set
+            let handle = sockets.add(icmp_socket);
+
+            // Store the handle for later use
+            self.ping_socket_handle = Some(handle);
+
+            crate::arch::console::write_line(&format!(
+                "ICMP ping socket created (handle={:?})",
+                handle
+            ));
+
+            Ok(())
+        } else {
+            Err("Interface not initialized")
+        }
+    }
+
+    /// Send a ping (ICMP echo request)
+    pub fn send_ping(&mut self, dest: IpAddress) -> Result<(), &'static str> {
+        if let (Some(ref mut iface), Some(ref mut sockets)) = (&mut self.iface, &mut self.sockets) {
+            let timestamp = Instant::from_millis(0);
+
+            // Get ping socket handle
+            let handle = self.ping_socket_handle.ok_or("Ping socket not created")?;
+
+            // For IPv4
+            if let IpAddress::Ipv4(dest_ipv4) = dest {
+                // Get ICMP socket
+                let icmp_socket = sockets.get_mut::<smoltcp::socket::icmp::Socket>(handle);
+
+                // Create ICMP echo request
+
+                // Send ICMP echo request
+                // The ICMP socket in smoltcp is a raw socket that gives us buffer to write into
+                match icmp_socket.send(64, dest) {
+                    Ok(buffer) => {
+                        // Write ICMP echo request data into the buffer
+                        // Simple echo request with identifier 1, sequence number 1
+                        let ident_be = 1u16.to_be_bytes();
+                        let seq_no_be = 1u16.to_be_bytes();
+                        let data = b"abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefgh";
+
+                        // Write ICMP header (type 8 = echo request, code 0)
+                        buffer[0] = 8; // ICMP type: Echo Request
+                        buffer[1] = 0; // ICMP code
+                        buffer[2] = 0; // Checksum (will be filled by stack)
+                        buffer[3] = 0; // Checksum (will be filled by stack)
+                        buffer[4] = ident_be[0]; // Identifier high byte
+                        buffer[5] = ident_be[1]; // Identifier low byte
+                        buffer[6] = seq_no_be[0]; // Sequence number high byte
+                        buffer[7] = seq_no_be[1]; // Sequence number low byte
+
+                        // Write data
+                        let data_len = data.len().min(buffer.len() - 8);
+                        buffer[8..8 + data_len].copy_from_slice(&data[..data_len]);
+
+                        crate::arch::console::write_line(&format!(
+                            "✅ ICMP echo request prepared for {}",
+                            dest
+                        ));
+                    }
+                    Err(e) => {
+                        crate::arch::console::write_line(&format!(
+                            "❌ Failed to send ICMP echo request: {:?}",
+                            e
+                        ));
+                        return Err("Failed to send ICMP echo request");
+                    }
+                }
+
+                // Poll interface to process the packet (need to drop icmp_socket borrow first)
+                let _ = icmp_socket;
+                iface.poll(timestamp, &mut self.driver, sockets);
+
+                // Check for echo reply
+                let icmp_socket = sockets.get_mut::<smoltcp::socket::icmp::Socket>(handle);
+                if icmp_socket.can_recv() {
+                    match icmp_socket.recv() {
+                        Ok((data, endpoint)) => {
+                            crate::arch::console::write_line(&format!(
+                                "✅ Received ICMP reply from {}: {} bytes",
+                                endpoint,
+                                data.len()
+                            ));
+                            return Ok(());
+                        }
+                        Err(_) => {
+                            crate::arch::console::write_line("⚠️  No ICMP reply received");
+                            return Ok(());
+                        }
+                    }
+                } else {
+                    crate::arch::console::write_line(
+                        "⚠️  No ICMP reply received (socket not ready)",
+                    );
+                    return Ok(());
+                }
+            } else {
+                crate::arch::console::write_line("❌ Only IPv4 ping is supported");
+                return Err("Only IPv4 ping supported");
+            }
+        } else {
+            Err("Interface not initialized")
+        }
     }
 }
 

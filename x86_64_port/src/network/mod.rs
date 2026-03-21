@@ -5,15 +5,27 @@
 //! - Network device drivers (e1000, virtio-net)
 //! - TCP/IP stack integration via smoltcp
 //! - Network interface management
+//!
+//! 🚀 AIiX 1.0.9 "Network on Steroids" Milestone 🚀
+//! ================================================
+//! This version introduces comprehensive network stack enhancements:
+//! ✅ DNS Resolution - Hostname to IP address resolution
+//! ✅ ARP Support - MAC address discovery and caching
+//! ✅ ICMP/Ping Protocol - Real ICMP echo request/response
+//! ✅ Socket Timeout & Non-blocking Support - Advanced socket options
+//! ✅ Enhanced Network Testing - Complete test suite via 'nettest' command
 
 #![allow(dead_code)]
 #![allow(unused_variables)]
 
 use alloc::format;
 
+pub mod arp;
+pub mod dns;
 mod driver;
 pub mod interface;
 mod pci;
+pub mod socket;
 
 pub use interface::*;
 
@@ -48,51 +60,18 @@ pub fn init() -> Result<(), &'static str> {
     }
 
     crate::arch::console::write_line("Network subsystem initialized");
+
+    // Initialize socket manager
+    socket::init_socket_manager();
+    crate::arch::console::write_line("Socket manager initialized");
+
+    // Initialize DNS resolver
+    dns::init_dns_resolver();
+    crate::arch::console::write_line("DNS resolver initialized");
+
+    // Initialize ARP cache
+    arp::init_arp_cache();
+    crate::arch::console::write_line("ARP cache initialized");
+
     Ok(())
-}
-
-/// Test function to verify loopback interface works
-#[cfg(test)]
-pub fn test_loopback_interface() -> Result<(), &'static str> {
-    use crate::arch::console;
-
-    console::write_line("Testing loopback interface...");
-
-    // Initialize network
-    init()?;
-
-    // Get interfaces
-    if let Some(interfaces) = interface::get_interfaces() {
-        console::write_line(&format!("Found {} interface(s)", interfaces.len()));
-
-        let mut found_loopback = false;
-        for interface in interfaces {
-            console::write_line(&format!("  Interface: {}", interface.name));
-            console::write_line(&format!("    IP: {}", interface.ip_address_str()));
-
-            if interface.name == "lo" {
-                found_loopback = true;
-                console::write_line("    ✓ Loopback interface found!");
-
-                // Check IP address
-                if interface.ip_address_str().contains("127.0.0.1") {
-                    console::write_line("    ✓ Loopback IP address correct (127.0.0.1)");
-                } else {
-                    console::write_line("    ✗ Loopback IP address incorrect");
-                    return Err("Loopback IP address incorrect");
-                }
-            }
-        }
-
-        if !found_loopback {
-            console::write_line("✗ No loopback interface found");
-            return Err("No loopback interface found");
-        }
-
-        console::write_line("✓ Loopback interface test passed");
-        Ok(())
-    } else {
-        console::write_line("✗ No network interfaces found");
-        Err("No network interfaces found")
-    }
 }

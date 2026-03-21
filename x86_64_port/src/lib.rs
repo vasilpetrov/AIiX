@@ -17,7 +17,7 @@ mod arch {
     pub mod vga;
 }
 
-// Reuse architecture-agnostic modules from AArch64
+// Architecture-agnostic modules
 pub mod access;
 mod allocator;
 

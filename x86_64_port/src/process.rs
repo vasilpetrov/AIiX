@@ -22,7 +22,7 @@ impl ProcessId {
     }
 }
 
-/// x86_64 Process Context (replaces AArch64 ProcessContext)
+/// x86_64 Process Context
 #[repr(C, align(16))]
 #[derive(Debug)]
 pub struct ProcessContext {
@@ -105,7 +105,7 @@ pub fn allocate_pid() -> ProcessId {
     ProcessId::new(NEXT_PID.fetch_add(1, Ordering::Relaxed))
 }
 
-/// Save x86_64 context (replaces AArch64 save_context)
+/// Save x86_64 context
 pub unsafe fn save_context(context: *mut ProcessContext) {
     // TODO: Fix x86_64 assembly syntax for cross-compilation
     // core::arch::asm!(
@@ -125,7 +125,7 @@ pub unsafe fn save_context(context: *mut ProcessContext) {
     // );
 }
 
-/// Restore x86_64 context (replaces AArch64 restore_context)
+/// Restore x86_64 context
 pub unsafe fn restore_context(context: *const ProcessContext) -> ! {
     // TODO: Fix x86_64 assembly syntax for cross-compilation
     // core::arch::asm!(

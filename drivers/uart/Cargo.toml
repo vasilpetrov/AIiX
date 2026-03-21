@@ -1,9 +1,0 @@
-[package]
-name = "uart-driver"
-version = "0.1.0"
-edition = "2021"
-
-[dependencies]
-embedded-hal = { workspace = true }
-log = { workspace = true }
-spin = { workspace = true }

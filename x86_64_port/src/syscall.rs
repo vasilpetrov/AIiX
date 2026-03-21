@@ -19,7 +19,7 @@ pub enum SyscallNumber {
     IpcDestroyQueue = 8,
 }
 
-/// x86_64 Syscall Registers (replaces AArch64 x0-x6)
+/// x86_64 Syscall Registers
 /// In x86_64 Linux syscall convention:
 /// rax = syscall number / return value
 /// rdi = arg1, rsi = arg2, rdx = arg3, r10 = arg4, r8 = arg5, r9 = arg6
@@ -236,7 +236,7 @@ fn sys_ipc_destroy_queue(regs: &mut SyscallRegisters) {
     }
 }
 
-/// x86_64 syscall entry (replaces AArch64 syscall_entry)
+/// x86_64 syscall entry
 pub unsafe fn syscall_entry() -> ! {
     // In x86_64, syscall enters via syscall instruction
     // This would save registers and call handle_syscall

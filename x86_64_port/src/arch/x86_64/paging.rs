@@ -1,17 +1,17 @@
 //! x86_64 Paging implementation
-//! Port of AArch64 MMU to x86_64 Paging
+//! x86_64 Paging implementation
 
 use lazy_static::lazy_static;
 use spin::Mutex;
 
-/// Page size (same as AArch64)
+/// Page size (4KB)
 pub const PAGE_SIZE: usize = 4096;
 
-/// Memory types for x86_64 (simpler than AArch64)
+/// Memory types for x86_64
 pub const MT_NORMAL: u64 = 0; // Normal memory
 pub const MT_DEVICE: u64 = 1; // Device memory (uncacheable)
 
-/// x86_64 Paging structure (replaces AArch64 MMU)
+/// x86_64 Paging structure
 pub struct Paging {
     // In x86_64, we use recursive mapping or physical memory allocator
     // For simplicity, we'll use identity mapping initially

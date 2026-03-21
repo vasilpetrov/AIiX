@@ -1,134 +1,178 @@
-# Rust Microkernel OS for AArch64
+# AIiX: x86_64 Microkernel Operating System
 
-A modern microkernel operating system written in Rust targeting ARM64 architecture.
+A modern microkernel operating system written in Rust targeting x86_64 architecture with UEFI boot support.
 
-## Architecture Overview
+## 🚀 Quick Start
 
-- **Microkernel Design**: Minimal kernel with drivers in userspace (inspired by Redox OS)
-- **ARM64 Target**: Bare-metal AArch64 with 4-level page tables
-- **Memory Safety**: Leverages Rust's ownership and borrowing system
-- **Capability-based Security**: Fine-grained resource access control
-
-## Project Structure
-
-```
-os/
-├── kernel/           # Microkernel core
-│   ├── src/
-│   │   ├── arch/    # ARM64-specific code
-│   │   ├── mm/      # Memory management
-│   │   ├── proc/    # Process management
-│   │   ├── ipc/     # Inter-process communication
-│   │   └── sync/    # Synchronization primitives
-├── drivers/         # User-space drivers
-│   ├── uart/        # Serial console driver
-│   └── virtio/      # VirtIO device drivers
-├── libs/            # System libraries
-│   ├── libc/        # C library compatibility
-│   └── libos/       # OS-specific libraries
-├── userspace/       # User applications
-│   ├── init/        # Initialization process
-│   └── shell/       # Command shell
-└── tools/          # Build and development tools
-```
-
-## Features Implemented
-
-### Phase 1: Foundation
-- [x] ARM64 boot sequence with assembly startup
-- [x] Higher-half kernel memory layout
-- [x] Basic UART serial output
-- [x] Memory management framework
-  - Buddy system physical allocator
-  - Linked-list first-fit heap allocator
-  - 4-level page table structure
-- [x] Process management
-  - Process table with PID allocation
-  - Context switching support
-  - Priority-based scheduler
-- [x] Inter-Process Communication (IPC)
-  - Message passing channels
-  - Capability-based security
-  - Synchronous/async communication
-- [x] Synchronization primitives
-  - Spin locks
-  - Once initialization
-
-### Phase 2: Core Services (Planned)
-- [ ] Complete MMU implementation
-- [ ] Exception and interrupt handling
-- [ ] Device driver framework
-- [ ] Filesystem abstraction
-- [ ] Network stack
-
-### Phase 3: Hardware Support (Planned)
-- [ ] UART, timer, interrupt controller drivers
-- [ ] VirtIO block and network devices
-- [ ] Graphics framebuffer support
-- [ ] Input device drivers
-
-### Phase 4: Userland & Applications (Planned)
-- [ ] Standard C library (libc)
-- [ ] Shell and basic utilities
-- [ ] Package management
-- [ ] Development tools
-
-## Building
-
-### Prerequisites
-- Rust nightly toolchain
-- `aarch64-unknown-none` target
-- QEMU for emulation
-
-### Setup
+### Build and Run
 ```bash
-# Add ARM64 target
-rustup target add aarch64-unknown-none
+# Navigate to x86_64 port
+cd x86_64_port
 
 # Build the kernel
-cargo build --target aarch64-unknown-none --release
+./build_kernel_flat.sh
 
-# Run in QEMU
-make run
+# Run with QEMU (UEFI)
+./run_qemu.sh
 ```
 
-### Using Makefile
+### Features
+- **x86_64 UEFI Boot**: Modern bootloader support
+- **Microkernel Design**: Minimal kernel with capability-based security
+- **Full Shell**: 31 commands including grep, tail, wc, diff, sort, uniq
+- **Access Control**: POSIX-style user/group permissions
+- **Filesystem**: In-memory filesystem with test data
+- **Serial Console**: COM1 serial port for debug output
+
+## 📁 Project Structure
+
+```
+AIiX/
+├── x86_64_port/          # Main x86_64 kernel implementation
+│   ├── src/              # Kernel source code
+│   │   ├── arch/x86_64/  # x86_64 architecture code
+│   │   │   ├── boot.S    # UEFI boot assembly
+│   │   │   ├── serial.rs # Serial port driver
+│   │   │   ├── vga.rs    # VGA text mode driver
+│   │   │   └── timer.rs  # PIT timer driver
+│   │   ├── shell/        # Shell implementation (31 commands)
+│   │   ├── fs/           # Filesystem (BTRFS + in-memory)
+│   │   ├── access/       # Access control system
+│   │   └── lib.rs        # Kernel main
+│   ├── build_kernel_flat.sh  # Build script
+│   └── run_qemu.sh       # QEMU run script
+├── .git/                 # Version control
+├── CHANGELOG.md         # Release history
+├── GIT_WORKFLOW.md      # Development workflow
+└── README_X86_64.md     # x86_64 specific documentation
+```
+
+## 🎯 Current Status: v1.0.6
+
+### ✅ Working Features
+- **Boot**: UEFI bootloader with serial debug output
+- **Shell**: Full-featured shell with 31 commands
+- **Filesystem**: In-memory filesystem with test data
+- **Access Control**: User/group permissions (root/user)
+- **Serial I/O**: COM1 serial port communication
+- **VGA Output**: Text mode console display
+- **Timer**: PIT timer for basic timing
+
+### 🔧 Recent Fixes (v1.0.6)
+- **LS Command**: Fixed to show filenames instead of file contents
+- **Serial Port**: Restored x86_64 assembly I/O
+- **Version Control**: Professional Git workflow setup
+- **Doom Removal**: Cleaned up game integration code
+
+## 🛠️ Development
+
+### Git Workflow
 ```bash
-make build    # Build kernel
-make run      # Run in QEMU
-make debug    # Run with GDB stub
-make clean    # Clean build artifacts
+# Start a new feature
+./git-helpers.sh start-feature network-support
+
+# Start a bug fix
+./git-helpers.sh start-fix "issue-description"
+
+# Show status
+./git-helpers.sh status
 ```
 
-## Testing
+### Branch Strategy
+- **`master`**: Stable releases (tagged)
+- **`develop`**: Integration branch
+- **`feature/*`**: New features
+- **`fix/*`**: Bug fixes
+- **`release/*`**: Release preparation
 
-The project includes:
-- Unit tests with mock hardware interfaces
-- Integration tests in QEMU emulator
-- Kernel panic handler with register dump
-- Structured logging system
+### Building from Source
+```bash
+cd x86_64_port
+cargo build --target x86_64-unknown-none
+./build_kernel_flat.sh  # Creates kernel.flat for UEFI
+```
 
-## Design Principles
+## 📋 Shell Commands (31 total)
 
-1. **Safety First**: Isolate unsafe code to hardware abstraction layer
-2. **Minimal Kernel**: Move drivers to userspace where possible
-3. **Explicit Capabilities**: No implicit resource access
-4. **Zero-cost Abstractions**: Minimal runtime overhead
-5. **Formal Verification**: Critical components verified where possible
+### File Operations
+- `ls`, `cat`, `touch`, `rm`, `mkdir`, `rmdir`, `cp`, `mv`
+- `find`, `grep`, `head`, `tail`, `wc`, `diff`, `sort`, `uniq`
+- `tar`, `gzip`, `gunzip`, `cut`, `sed`
 
-## Documentation
+### System Information
+- `pwd`, `cd`, `whoami`, `hostname`, `uname`, `date`
+- `help`, `clear`, `exit`, `reboot`, `su`, `passwd`
 
-- `plan.md`: Detailed development roadmap
-- Architecture documentation in Rustdoc
-- API reference for kernel interfaces
-- Developer guide for contributing
+### User Management
+- `useradd`, `userdel`, `groupadd`, `groupdel`
+- `chmod`, `chown`, `id`
 
-## License
+## 🧪 Testing
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+The kernel includes pre-populated test files:
+- `/README.md` - System documentation
+- `/test_log.txt` - Sample logs for `tail`, `wc`
+- `/sample_text.txt` - Patterns for `grep`
+- `/file1.txt`, `/file2.txt` - Files for `diff`
+- `/unsorted.txt` - Data for `sort`, `uniq`
 
-## Acknowledgments
+Test commands after boot:
+```bash
+user@aiix:/home/user $ ls -al /
+user@aiix:/home/user $ grep ERROR /sample_text.txt
+user@aiix:/home/user $ tail -5 /test_log.txt
+user@aiix:/home/user $ diff /file1.txt /file2.txt
+```
 
-- Redox OS for microkernel design inspiration
+## 🔧 Technical Details
+
+### Architecture
+- **CPU**: x86_64 (64-bit)
+- **Boot**: UEFI with flat binary kernel
+- **Memory**: Paging with 4-level page tables
+- **Console**: Serial (COM1) + VGA text mode
+- **Filesystem**: In-memory with BTRFS structures
+
+### Dependencies
+- **Rust**: Nightly toolchain
+- **Target**: `x86_64-unknown-none`
+- **Assembler**: NASM for boot code
+- **Emulator**: QEMU with OVMF (UEFI)
+
+### Build Output
+- **Kernel Size**: ~437KB (kernel.flat)
+- **Boot Method**: UEFI direct boot
+- **Serial Port**: COM1 (0x3F8) for debug
+
+## 📚 Documentation
+
+- `CHANGELOG.md` - Version history and changes
+- `GIT_WORKFLOW.md` - Development workflow
+- `README_X86_64.md` - x86_64 specific details
+- `MILESTONE_1.0.6_LS_FIX.md` - Latest fixes documentation
+- Source code includes Rustdoc comments
+
+## 🚧 Roadmap
+
+### Next Features
+- Network driver support
+- Disk-based filesystem
+- Process scheduler improvements
+- Additional shell commands
+- GUI framework (optional)
+
+### Known Issues
+- File size field not initialized (uses data.len() workaround)
+- Some advanced command options not fully implemented
+- Test files in root directory (intentional for demo)
+
+## 📄 License
+
+MIT License - see LICENSE file for details.
+
+## 🙏 Acknowledgments
+
 - Rust Embedded Working Group for hardware abstraction patterns
-- ARM Trusted Firmware for boot process reference
+- UEFI specification and OVMF project
+- QEMU emulator for testing
+- All open source projects that inspired this work

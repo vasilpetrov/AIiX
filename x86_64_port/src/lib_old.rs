@@ -17,7 +17,7 @@ mod arch {
     pub mod serial;
 }
 
-// Reuse architecture-agnostic modules from AArch64
+// Architecture-agnostic modules
 mod allocator;
 mod process;
 mod scheduler;

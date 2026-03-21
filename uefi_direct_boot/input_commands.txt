@@ -1,8 +1,0 @@
-whoami
-id
-su user
-whoami
-id
-su root
-whoami
-exit

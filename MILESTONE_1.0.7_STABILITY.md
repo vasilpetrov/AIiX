@@ -25,8 +25,12 @@ The following commands were documented but not implemented in previous versions:
 
 ### 2. **Enhanced `uname` Command**
 - Full option support: `-a`, `-s`, `-n`, `-r`, `-v`, `-m`, `-p`, `-i`, `-o`
-- Accurate system information display
+- Accurate system information display matching Linux standard format
 - Proper integration with environment variables (hostname)
+- Fixed output formatting issues:
+  - Removed duplicate 'x86_64' from kernel version string
+  - Default behavior now shows just kernel name (matches GNU coreutils)
+  - Correct field ordering for `uname -a` output
 
 ### 3. **Version Consistency Fixed**
 - **Problem**: MOTD was showing "AIiX v1.0.5" instead of current version

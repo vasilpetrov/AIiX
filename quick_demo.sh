@@ -4,10 +4,32 @@
 echo "🚀 AIiX OS Demo - Boots in 5 seconds!"
 echo ""
 
-# Check for single-boot argument (opposite of before)
+# Parse command line arguments
 SINGLE_BOOT=false
-if [ "$1" = "--single-boot" ] || [ "$1" = "-s" ]; then
-    SINGLE_BOOT=true
+FORCE_CLEAN=false
+
+for arg in "$@"; do
+    case $arg in
+        --single-boot|-s)
+            SINGLE_BOOT=true
+            ;;
+        --clean|-c)
+            FORCE_CLEAN=true
+            ;;
+        --help|-h)
+            echo "Usage: $0 [OPTIONS]"
+            echo "Options:"
+            echo "  -s, --single-boot    Single boot mode (legacy behavior)"
+            echo "  -c, --clean          Force clean rebuild"
+            echo "  -h, --help           Show this help"
+            echo ""
+            echo "Default: Auto-reboot mode (QEMU restarts automatically)"
+            exit 0
+            ;;
+    esac
+done
+
+if [ "$SINGLE_BOOT" = true ]; then
     echo "Single boot mode enabled (legacy behavior)"
     echo "QEMU will exit when you type 'reboot'"
     echo "Run script again to restart"
@@ -19,19 +41,52 @@ else
     echo ""
 fi
 
+if [ "$FORCE_CLEAN" = true ]; then
+    echo "⚠️  Force clean rebuild enabled"
+    echo ""
+fi
+
 echo "Building everything fresh..."
 
-# Build everything
+# Clean build to ensure latest version
+if [ "$FORCE_CLEAN" = true ]; then
+    echo "Performing forced clean rebuild..."
+    cd x86_64_port
+    cargo clean
+    cd ../uefi_direct_boot
+    cargo clean
+    cd ..
+    echo "Clean complete."
+    echo ""
+fi
+
+# Build kernel
+echo "Building kernel..."
 cd x86_64_port
-./build_kernel_flat.sh 2>&1 | grep -E "(Successfully|Size:)"
+./build_kernel_flat.sh 2>&1 | grep -E "(Successfully|Size:|error:|warning:)" || true
 cp target/x86_64-unknown-none/release/kernel.flat ../uefi_direct_boot/
 
 cd ../uefi_direct_boot
-cargo build --target x86_64-unknown-uefi --release 2>&1 | tail -2
+
+echo "Building UEFI bootloader..."
+cargo build --target x86_64-unknown-uefi --release 2>&1 | tail -5
+
+# Fix lock issue: remove old image file if it exists
+echo "Creating fresh disk image..."
+rm -f uefi_boot.img 2>/dev/null || true
 ./create_disk_simple.sh
 
+# Verify version was built correctly
 echo ""
-echo "✅ Built! Starting QEMU with UEFI..."
+echo "✅ Built! Verifying version..."
+if strings ../x86_64_port/target/x86_64-unknown-none/release/kernel.flat 2>/dev/null | grep -q "AIiX v1.0.9"; then
+    echo "✅ Version check: AIiX v1.0.9 found in kernel"
+else
+    echo "⚠️  Version check: Could not find AIiX v1.0.9 in kernel"
+    echo "   This may indicate a build cache issue. Try --clean option."
+fi
+
+echo "Starting QEMU with UEFI..."
 
 if [ "$SINGLE_BOOT" = true ]; then
     echo "Press Ctrl+A then X to exit"
@@ -48,6 +103,13 @@ if [ "$SINGLE_BOOT" = true ]; then
     echo "Starting QEMU (AIiX OS)..."
     echo ""
     
+    # Fix lock issue: ensure image file is not locked before starting QEMU
+    if [ -f uefi_boot.img ]; then
+        echo "Checking disk image lock..."
+        # Try to remove any locks by touching the file
+        touch uefi_boot.img 2>/dev/null || echo "Note: Could not touch image file (may be locked)"
+    fi
+    
     # Run QEMU once with network support
     qemu-system-x86_64 \
       -bios /usr/share/ovmf/OVMF.fd \
@@ -57,7 +119,7 @@ if [ "$SINGLE_BOOT" = true ]; then
       -serial mon:stdio \
       -nographic \
       -device isa-debug-exit,iobase=0x501,iosize=0x4 \
-      -no-reboot
+      -no-reboot 2>&1
     
     EXIT_CODE=$?
     echo ""
@@ -75,6 +137,7 @@ if [ "$SINGLE_BOOT" = true ]; then
     echo ""
     echo "To run AIiX again, execute: ./quick_demo.sh"
     echo "For single boot mode (legacy): ./quick_demo.sh --single-boot"
+    echo "For clean rebuild: ./quick_demo.sh --clean"
 else
     # Auto-reboot mode
     echo "Press Ctrl+C to exit completely"
@@ -91,6 +154,13 @@ else
         echo ""
         echo "=== BOOT #$BOOT_COUNT ==="
         echo "Starting AIiX OS..."
+        
+        # Fix lock issue: ensure image file is not locked
+        if [ -f uefi_boot.img ]; then
+            echo "Checking for image lock..."
+            # Try to remove lock by touching the file
+            touch uefi_boot.img 2>/dev/null || true
+        fi
         
         # Run QEMU with network support
         qemu-system-x86_64 \

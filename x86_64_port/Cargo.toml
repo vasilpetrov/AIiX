@@ -1,6 +1,6 @@
 [package]
 name = "x86_64_port"
-version = "1.0.7"
+version = "1.0.8"
 edition = "2021"
 
 [features]
@@ -19,6 +19,8 @@ x86_64 = { version = "0.14.13", default-features = false }
 spin = "0.9.8"
 lazy_static = { version = "1.4.0", features = ["spin_no_std"] }
 buddy_system_allocator = "0.9.1"
+smoltcp = { version = "0.10.0", default-features = false, features = ["alloc", "medium-ip", "medium-ethernet", "proto-ipv4", "proto-ipv6", "socket-raw", "socket-udp", "socket-tcp", "socket-icmp", "socket-dhcpv4", "socket-dns"] }
+byteorder = { version = "1.5.0", default-features = false }
 
 
 [profile.dev]

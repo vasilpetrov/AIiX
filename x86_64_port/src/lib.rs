@@ -24,6 +24,7 @@ mod allocator;
 mod exceptions;
 mod fs;
 mod ipc;
+mod network;
 mod process;
 mod scheduler;
 mod shell;
@@ -591,6 +592,19 @@ pub extern "C" fn kernel_main(_arg1: u64, _arg2: u64) -> ! {
     // Initialize filesystem
     fs::init();
     arch::console::println("Filesystem initialized");
+
+    arch::console::write_line("DEBUG: Before network init");
+
+    // Initialize network subsystem
+    match network::init() {
+        Ok(()) => {
+            arch::console::println("Network subsystem initialized");
+        }
+        Err(e) => {
+            arch::console::print("Network init failed: ");
+            arch::console::println(e);
+        }
+    }
 
     // Kernel initialization complete
     arch::console::write_line("=== AIiX Kernel Initialization Complete ===");

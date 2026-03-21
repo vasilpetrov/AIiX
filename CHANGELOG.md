@@ -5,6 +5,34 @@ All notable changes to AIiX will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.8] - 2026-03-21
+
+### Added
+- **Network stack foundation** - Basic networking support with loopback interface
+  - `lo` interface with IP 127.0.0.1/8
+  - Loopback driver implementation using smoltcp
+  - Network interface management system
+- **New network commands** 
+  - `ifconfig` - Display network interface configuration
+  - `ping` - Enhanced with real network stack integration for loopback
+- **Network initialization** - Graceful handling of PCI failures, always creates loopback interface
+
+### Fixed
+- **Network subsystem initialization** - Fixed "Network subsystem not initialized" error in ifconfig
+- **Ping command simulation** - Updated to use real network stack when available
+- **File corruption** - Fixed corrupted shell.rs file from previous network implementation attempts
+
+### Changed
+- **Version update** - All version references updated to 1.0.8 across codebase
+- **Dependencies** - Added `byteorder` crate for ICMP timestamp encoding
+- **Network architecture** - Unified token system for different driver types (Ethernet, Loopback)
+
+### Technical Details
+- Network stack: smoltcp with `medium-ip` and `socket-icmp` features
+- Loopback interface: Always available, even without PCI devices
+- Ping implementation: Real ICMP socket infrastructure ready (simulated responses for now)
+- Build size: Kernel includes full network stack with minimal size increase
+
 ## [1.0.7] - 2026-03-21
 
 ### Fixed

@@ -5,12 +5,12 @@
 The AIiX project is now under version control with Git. The repository has been set up with the following structure:
 
 ### Current Branches
-- **`master`** - Stable v1.0.7 release (Stability improvements)
+- **`master`** - Stable v1.0.8 release (Network support foundation)
 - **`develop`** - Development branch for ongoing work
 - **`fix-serial-doom-removal`** - Branch for serial port fixes and doom module removal
 
 ### What Was Committed
-- Complete AIiX kernel system v1.0.7
+- Complete AIiX kernel system v1.0.8
 - x86_64 port with UEFI boot support
 - x86_64 UEFI boot support
 - Full shell with 20+ commands

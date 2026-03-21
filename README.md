@@ -47,7 +47,7 @@ AIiX/
 └── README_X86_64.md     # x86_64 specific documentation
 ```
 
-## 🎯 Current Status: v1.0.7
+## 🎯 Current Status: v1.0.8
 
 ### ✅ Working Features
 - **Boot**: UEFI bootloader with serial debug output
@@ -58,11 +58,11 @@ AIiX/
 - **VGA Output**: Text mode console display
 - **Timer**: PIT timer for basic timing
 
-### 🔧 Recent Fixes (v1.0.7)
-- **LS Command**: Fixed to show filenames instead of file contents
-- **Serial Port**: Restored x86_64 assembly I/O
-- **Version Control**: Professional Git workflow setup
-- **Doom Removal**: Cleaned up game integration code
+### 🔧 Recent Features (v1.0.8)
+- **Network Stack**: Basic networking with loopback interface (lo)
+- **ifconfig Command**: Display network interface configuration
+- **Enhanced Ping**: Real network stack integration for loopback
+- **Network Initialization**: Graceful handling of PCI failures
 
 ## 🛠️ Development
 

@@ -8,7 +8,7 @@
 
 ### ✅ **Completed Features:**
 - **UEFI Bootloader**: Modern 64-bit boot (no legacy BIOS)
-- **x86_64 Kernel**: Full port from ARM64 with memory management
+- **x86_64 Kernel**: Native x86_64 implementation with memory management
 - **Enhanced AIsh Shell**: 20 commands with real keyboard input
 - **Tab Completion**: Single/double tab with command matching
 - **In-Memory Filesystem**: Directories and file operations

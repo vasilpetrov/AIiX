@@ -126,7 +126,7 @@ git commit -m "Fix serial port crash on invalid input"
 # Merge to master and develop
 git checkout master
 git merge --no-ff hotfix/serial-crash
-git tag -a v1.0.5.1 -m "Hotfix: Serial port crash"
+git tag -a v1.0.6.1 -m "Hotfix: Serial port crash"
 
 git checkout develop
 git merge --no-ff hotfix/serial-crash
@@ -142,7 +142,7 @@ git branch -d hotfix/serial-crash
 ## Current Branch Status
 
 ### Active Branches
-- **`master`** - v1.0.5 (Initial commit with complete system)
+- **`master`** - v1.0.6 (LS fix milestone with ARM64 cleanup)
 - **`fix-serial-doom-removal`** - Current work: Serial port fixes and doom module removal
 
 ### Next Steps

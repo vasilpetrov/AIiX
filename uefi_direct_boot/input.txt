@@ -1,0 +1,5 @@
+pwd
+echo $HOME
+echo $USER
+id
+exit

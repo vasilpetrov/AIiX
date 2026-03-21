@@ -129,7 +129,7 @@ impl Aish {
         console::write_line("    --(   )--");
         console::write_line("       `-'");
         console::write_line("      /   \\");
-        console::write_line("     AIiX v1.0.5");
+        console::write_line("     AIiX v1.0.6");
         console::write_line("");
         console::write_line("Type 'help' for available commands.");
         console::write_line("Have fun exploring!");

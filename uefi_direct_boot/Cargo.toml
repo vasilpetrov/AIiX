@@ -1,0 +1,24 @@
+[package]
+name = "aix-uefi-boot"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+
+[[bin]]
+name = "aix-uefi-boot"
+path = "src/load_real_kernel.rs"
+
+[dependencies]
+uefi = { version = "0.25", default-features = false }
+uefi-services = "0.20"
+log = "0.4"
+
+[profile.release]
+panic = "abort"
+lto = true
+opt-level = "s"
+codegen-units = 1
+
+[profile.dev]
+panic = "abort"

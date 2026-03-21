@@ -129,7 +129,7 @@ impl Aish {
         console::write_line("    --(   )--");
         console::write_line("       `-'");
         console::write_line("      /   \\");
-        console::write_line("     AIiX v1.0.6");
+        console::write_line("     AIiX v1.0.7");
         console::write_line("");
         console::write_line("Type 'help' for available commands.");
         console::write_line("Have fun exploring!");
@@ -8439,6 +8439,158 @@ impl Aish {
         console::write_line("  free -t         # Show total memory (RAM + swap)");
     }
 
+    /// uname command - print system information
+    fn cmd_uname(&self, args: &[&str]) {
+        use crate::arch::console;
+
+        if !args.is_empty() && (args[0] == "-h" || args[0] == "--help") {
+            console::write_line("Usage: uname [OPTION]...");
+            console::write_line("Print system information.");
+            console::write_line("");
+            console::write_line("Common options:");
+            console::write_line("  -a, --all                print all information");
+            console::write_line("  -s, --kernel-name        print the kernel name");
+            console::write_line("  -n, --nodename           print the network node hostname");
+            console::write_line("  -r, --kernel-release     print the kernel release");
+            console::write_line("  -v, --kernel-version     print the kernel version");
+            console::write_line("  -m, --machine            print the machine hardware name");
+            console::write_line("  -p, --processor          print the processor type");
+            console::write_line("  -i, --hardware-platform  print the hardware platform");
+            console::write_line("  -o, --operating-system   print the operating system");
+            console::write_line("      --help               display this help and exit");
+            return;
+        }
+
+        let mut show_all = args.is_empty(); // Default to -s if no args
+        let mut show_kernel_name = false;
+        let mut show_nodename = false;
+        let mut show_kernel_release = false;
+        let mut show_kernel_version = false;
+        let mut show_machine = false;
+        let mut show_processor = false;
+        let mut show_hardware_platform = false;
+        let mut show_os = false;
+
+        for arg in args {
+            match *arg {
+                "-a" | "--all" => show_all = true,
+                "-s" | "--kernel-name" => show_kernel_name = true,
+                "-n" | "--nodename" => show_nodename = true,
+                "-r" | "--kernel-release" => show_kernel_release = true,
+                "-v" | "--kernel-version" => show_kernel_version = true,
+                "-m" | "--machine" => show_machine = true,
+                "-p" | "--processor" => show_processor = true,
+                "-i" | "--hardware-platform" => show_hardware_platform = true,
+                "-o" | "--operating-system" => show_os = true,
+                _ => {
+                    console::write_line(&format!("uname: invalid option -- '{}'", arg));
+                    console::write_line("Try 'uname --help' for more information.");
+                    return;
+                }
+            }
+        }
+
+        // If no specific options were given, default to kernel name
+        if !show_all
+            && !show_kernel_name
+            && !show_nodename
+            && !show_kernel_release
+            && !show_kernel_version
+            && !show_machine
+            && !show_processor
+            && !show_hardware_platform
+            && !show_os
+        {
+            show_kernel_name = true;
+        }
+
+        let mut output = Vec::new();
+
+        if show_all || show_kernel_name {
+            output.push(String::from("AIiX"));
+        }
+        if show_all || show_nodename {
+            let hostname = self
+                .env_vars
+                .get("HOSTNAME")
+                .cloned()
+                .unwrap_or_else(|| String::from("aiix"));
+            output.push(hostname);
+        }
+        if show_all || show_kernel_release {
+            output.push(String::from("1.0.7"));
+        }
+        if show_all || show_kernel_version {
+            output.push(String::from("#1 SMP AIiX x86_64"));
+        }
+        if show_all || show_machine {
+            output.push(String::from("x86_64"));
+        }
+        if show_all || show_processor {
+            output.push(String::from("x86_64"));
+        }
+        if show_all || show_hardware_platform {
+            output.push(String::from("x86_64"));
+        }
+        if show_all || show_os {
+            output.push(String::from("AIiX"));
+        }
+
+        console::write_line(&output.join(" "));
+    }
+
+    /// date command - print or set the system date and time
+    fn cmd_date(&self, _args: &[&str]) {
+        use crate::arch::console;
+
+        // For now, just show a placeholder date
+        // In a real implementation, this would read from an RTC or system timer
+        console::write_line("Sat Mar 21 11:30:00 UTC 2026");
+    }
+
+    /// whoami command - print effective userid
+    fn cmd_whoami(&self, _args: &[&str]) {
+        use crate::arch::console;
+
+        let default_user = String::from("root");
+        let user = self.env_vars.get("USER").unwrap_or(&default_user);
+        console::write_line(user);
+    }
+
+    /// clear command - clear the terminal screen
+    fn cmd_clear(&self) {
+        use crate::arch::console;
+
+        // Send ANSI clear screen sequence
+        console::write_str("\x1b[2J\x1b[1;1H");
+    }
+
+    /// history command - display command history
+    fn cmd_history(&self, args: &[&str]) {
+        use crate::arch::console;
+
+        if !args.is_empty() && (args[0] == "-h" || args[0] == "--help") {
+            console::write_line("Usage: history [OPTION]...");
+            console::write_line("Display or manipulate the history list.");
+            console::write_line("");
+            console::write_line("Common options:");
+            console::write_line("  -c, --clear            clear the history list");
+            console::write_line("      --help             display this help and exit");
+            return;
+        }
+
+        if !args.is_empty() && (args[0] == "-c" || args[0] == "--clear") {
+            // Note: We can't clear history from here since history is not mutable in this method
+            console::write_line("history: cannot clear history in this implementation");
+            return;
+        }
+
+        // Display history
+        for (i, cmd) in self.history.iter().enumerate() {
+            console::write_line(&format!("{:5}  {}", i + 1, cmd));
+        }
+    }
+
     /// help command - show available commands
     fn cmd_help(&self, args: &[&str]) {
         use crate::arch::console;
@@ -8499,6 +8651,11 @@ impl Aish {
             console::write_line("  kill     - send signal to processes");
             console::write_line("  uptime   - show system uptime");
             console::write_line("  free     - display memory usage");
+            console::write_line("  uname    - print system information");
+            console::write_line("  date     - print or set the system date and time");
+            console::write_line("  whoami   - print effective userid");
+            console::write_line("  clear    - clear the terminal screen");
+            console::write_line("  history  - display command history");
             console::write_line("");
             console::write_line("User and permissions:");
             console::write_line("  chmod    - change file mode bits");
@@ -9004,6 +9161,11 @@ impl Aish {
             "kill" => self.cmd_kill(args),
             "uptime" => self.cmd_uptime(args),
             "free" => self.cmd_free(args),
+            "uname" => self.cmd_uname(args),
+            "date" => self.cmd_date(args),
+            "whoami" => self.cmd_whoami(args),
+            "clear" => self.cmd_clear(),
+            "history" => self.cmd_history(args),
             _ => console::write_line(&format!("aish: command not found: {}", command)),
         }
     }

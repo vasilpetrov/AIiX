@@ -47,7 +47,7 @@ AIiX/
 └── README_X86_64.md     # x86_64 specific documentation
 ```
 
-## 🎯 Current Status: v1.0.6
+## 🎯 Current Status: v1.0.7
 
 ### ✅ Working Features
 - **Boot**: UEFI bootloader with serial debug output
@@ -58,7 +58,7 @@ AIiX/
 - **VGA Output**: Text mode console display
 - **Timer**: PIT timer for basic timing
 
-### 🔧 Recent Fixes (v1.0.6)
+### 🔧 Recent Fixes (v1.0.7)
 - **LS Command**: Fixed to show filenames instead of file contents
 - **Serial Port**: Restored x86_64 assembly I/O
 - **Version Control**: Professional Git workflow setup

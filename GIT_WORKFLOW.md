@@ -89,7 +89,7 @@ git branch -d your-branch
 
 ## Example: Working on a New Milestone
 
-### Starting Milestone 1.0.6 (Network Support)
+### Starting Milestone 1.0.7 (Stability Improvements)
 ```bash
 # Start from develop branch
 git checkout develop
@@ -126,7 +126,7 @@ git commit -m "Fix serial port crash on invalid input"
 # Merge to master and develop
 git checkout master
 git merge --no-ff hotfix/serial-crash
-git tag -a v1.0.6.1 -m "Hotfix: Serial port crash"
+git tag -a v1.0.7.1 -m "Hotfix: Stability improvements"
 
 git checkout develop
 git merge --no-ff hotfix/serial-crash
@@ -142,7 +142,7 @@ git branch -d hotfix/serial-crash
 ## Current Branch Status
 
 ### Active Branches
-- **`master`** - v1.0.6 (LS fix milestone with ARM64 cleanup)
+- **`master`** - v1.0.7 (Stability improvements with complete GNU coreutils)
 - **`fix-serial-doom-removal`** - Current work: Serial port fixes and doom module removal
 
 ### Next Steps

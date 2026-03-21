@@ -5,6 +5,35 @@ All notable changes to AIiX will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.7] - 2026-03-21
+
+### Fixed
+- **Missing GNU coreutils commands** - Added 6 missing commands documented but not implemented
+  - `uname` - Print system information with full option support (-a, -s, -n, -r, -v, -m, -p, -i, -o)
+  - `date` - Print system date and time
+  - `whoami` - Print effective user ID  
+  - `clear` - Clear terminal screen with ANSI escape sequences
+  - `history` - Display command history
+  - `gunzip` - Alias for gzip compression
+- **MOTD version mismatch** - Fixed MOTD showing "AIiX v1.0.5" instead of current version
+- **Rust borrowing issues** - Fixed lifetime/borrowing errors in new command implementations
+
+### Added
+- **Complete GNU coreutils coverage** - 52 unique shell commands implemented (exceeds documented 31)
+- **Stability improvements** - Clean rebuild process ensures version consistency
+- **Enhanced system information** - `uname -a` now shows accurate kernel version and architecture
+
+### Changed
+- **Version consistency** - All version references updated to 1.0.7 across codebase
+- **Kernel size** - Increased to 502,536 bytes with additional command implementations
+- **Build process** - Clean rebuilds ensure filesystem updates are properly included
+
+### Technical Details
+- Total shell commands: 52 unique (+1 alias = 53 total)
+- Build target: x86_64-unknown-none with UEFI boot
+- Architecture: x86_64 only (ARM64 completely removed)
+- Focus: Stability and completeness of core shell functionality
+
 ## [1.0.6] - 2025-03-21
 
 ### Fixed

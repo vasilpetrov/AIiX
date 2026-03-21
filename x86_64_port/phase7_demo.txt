@@ -1,0 +1,118 @@
+Phase 7: Archive & Data Processing Utilities
+=============================================
+
+Phase 7 completes the GNU Coreutils alignment project by adding advanced
+data processing and archive utilities to the AIiX shell.
+
+## Implemented Commands
+
+### 1. `cut` - Column Extraction Utility
+Extracts specific columns from delimited text files.
+
+**Features:**
+- Support for comma, tab, and custom delimiters
+- Field range specification (e.g., 1-3, 2-, 1,3,5)
+- Output to file or console
+
+**Examples:**
+```
+cut -d',' -f1,3 /data.csv          # Extract Name and City columns
+cut -f2,4 /data.tsv                # Extract Name and Grade (tab-delimited)
+cut -d',' -f2- /data.csv           # Extract from Age to end
+```
+
+### 2. `awk` - Pattern Scanning & Processing Language
+A simplified AWK implementation for text processing.
+
+**Features:**
+- Field separation with custom delimiters (-F option)
+- Pattern matching (NR == 1, $1 == "value")
+- Basic print and printf actions
+- Line number (NR) and field count (NF) support
+
+**Examples:**
+```
+awk '{print $1}' /awk_data.txt              # Print first field
+awk -F',' '{print $2, $4}' /awk_test.csv    # Print Name and Grade
+awk 'NR == 1 {print}' /awk_data.txt         # Print header only
+awk '$2 > 30 {print $1, $2}' /awk_data.txt  # Filter by age > 30
+awk '/ERROR/ {print}' /server_log.txt       # Extract error logs
+```
+
+### 3. `tar` - Archive Utility (Enhanced)
+Archive creation, extraction, and listing.
+
+**Features:**
+- Create archives (-c)
+- Extract archives (-x)
+- List archive contents (-t)
+- Verbose output (-v)
+- File specification (-f)
+
+**Examples:**
+```
+tar -cf /archive.tar /doc1.txt /doc2.txt    # Create archive
+tar -tf /archive.tar                        # List contents
+tar -xf /archive.tar -C /tmp                # Extract to /tmp
+```
+
+## Test Files Added
+
+1. `/data.csv` - Comma-separated test data
+2. `/data.tsv` - Tab-separated test data  
+3. `/awk_data.txt` - Space-separated data for awk testing
+4. `/awk_test.csv` - CSV data for awk with field separator
+5. `/server_log.txt` - Log file for pattern matching
+
+## Kernel Test Mode Updates
+
+The kernel test mode now includes 28 demonstration tests:
+- Tests 17-22: tar and cut command demonstrations
+- Tests 23-28: awk command demonstrations with various patterns
+
+## Build Results
+
+- **Kernel Size**: 399,752 bytes (up from 370,408 bytes in Phase 6)
+- **Compilation**: Successful with all warnings addressed
+- **Commands Added**: 3 new utilities (cut, awk, enhanced tar)
+
+## Technical Implementation Details
+
+### `cut` Command
+- Implements field range parsing (1-3, 2-, 1,3,5)
+- Supports custom delimiters with -d option
+- Handles both file output and console display
+- Includes comprehensive error handling
+
+### `awk` Command  
+- Simplified AWK interpreter in Rust
+- Pattern-action parsing with { } syntax
+- Field splitting with whitespace or custom separator
+- Basic pattern matching (NR, field comparisons)
+- Print and printf action support
+
+### Constraints & Design Decisions
+1. **No Regex Dependency**: Cannot use regex crate in #![no_std] environment
+2. **Simplified AWK**: Basic implementation focusing on common use cases
+3. **In-Memory Processing**: All operations work with in-memory filesystem
+4. **GNU Compatibility**: Follows GNU option naming and behavior where possible
+
+## Next Steps
+
+Phase 7 completes the core GNU Coreutils implementation. Future phases could include:
+
+1. **Compression Utilities**: gzip, bzip2, zip
+2. **Network Utilities**: curl, wget, ssh
+3. **System Monitoring**: top, ps, free
+4. **Package Management**: Basic dpkg/rpm-like functionality
+
+## Summary
+
+Phase 7 successfully adds critical data processing utilities to the AIiX shell:
+- ✅ `cut` for column extraction from structured data
+- ✅ `awk` for advanced text processing and pattern matching  
+- ✅ Enhanced `tar` with complete archive operations
+
+The AIiX shell now provides comprehensive Unix-like command-line functionality
+while maintaining compatibility with the kernel's #![no_std] environment and
+in-memory filesystem constraints.

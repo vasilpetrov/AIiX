@@ -1,0 +1,24 @@
+[package]
+name = "kernel_with_mmu"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+
+[lib]
+name = "kernel"
+crate-type = ["staticlib"]
+
+[dependencies]
+buddy_system_allocator = "0.9.1"
+
+[profile.dev]
+panic = "abort"
+lto = false
+
+[profile.release]
+opt-level = "z"  # Optimize for size
+lto = true
+debug = false
+panic = "abort"
+codegen-units = 1

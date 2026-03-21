@@ -1,0 +1,592 @@
+Building kernel library...
+warning: unused import: `serial::*`
+  --> src/arch/x86_64/console.rs:66:9
+   |
+66 | pub use serial::*;
+   |         ^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `alloc::vec`
+ --> src/shell/mod.rs:6:5
+  |
+6 | use alloc::vec;
+  |     ^^^^^^^^^^
+
+warning: unnecessary parentheses around assigned value
+  --> src/lib.rs:66:21
+   |
+66 |         buffer[i] = (b'0' + (n % 10) as u8);
+   |                     ^                     ^
+   |
+   = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+   |
+66 -         buffer[i] = (b'0' + (n % 10) as u8);
+66 +         buffer[i] = b'0' + (n % 10) as u8;
+   |
+
+warning: unused variable: `test_vec`
+   --> src/lib.rs:113:9
+    |
+113 |     let test_vec: alloc::vec::Vec<u8> = alloc::vec![1, 2, 3, 4, 5];
+    |         ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_test_vec`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `test_vga` is never used
+   --> src/lib.rs:152:4
+    |
+152 | fn test_vga() {
+    |    ^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `test_allocator` is never used
+   --> src/lib.rs:160:4
+    |
+160 | fn test_allocator() {
+    |    ^^^^^^^^^^^^^^
+
+warning: function `test_scheduler` is never used
+   --> src/lib.rs:184:4
+    |
+184 | fn test_scheduler() {
+    |    ^^^^^^^^^^^^^^
+
+warning: function `test_syscalls` is never used
+   --> src/lib.rs:207:4
+    |
+207 | fn test_syscalls() {
+    |    ^^^^^^^^^^^^^
+
+warning: function `test_ipc` is never used
+   --> src/lib.rs:226:4
+    |
+226 | fn test_ipc() {
+    |    ^^^^^^^^
+
+warning: struct `ColorCode` is never constructed
+  --> src/arch/x86_64/vga.rs:34:8
+   |
+34 | struct ColorCode(u8);
+   |        ^^^^^^^^^
+
+warning: associated function `new` is never used
+  --> src/arch/x86_64/vga.rs:38:8
+   |
+36 | impl ColorCode {
+   | -------------- associated function in this implementation
+37 |     /// Create a new color code
+38 |     fn new(foreground: Color, background: Color) -> ColorCode {
+   |        ^^^
+
+warning: struct `ScreenChar` is never constructed
+  --> src/arch/x86_64/vga.rs:46:8
+   |
+46 | struct ScreenChar {
+   |        ^^^^^^^^^^
+
+warning: constant `BUFFER_HEIGHT` is never used
+  --> src/arch/x86_64/vga.rs:52:7
+   |
+52 | const BUFFER_HEIGHT: usize = 25;
+   |       ^^^^^^^^^^^^^
+
+warning: constant `BUFFER_WIDTH` is never used
+  --> src/arch/x86_64/vga.rs:53:7
+   |
+53 | const BUFFER_WIDTH: usize = 80;
+   |       ^^^^^^^^^^^^
+
+warning: struct `Buffer` is never constructed
+  --> src/arch/x86_64/vga.rs:56:8
+   |
+56 | struct Buffer {
+   |        ^^^^^^
+
+warning: struct `Writer` is never constructed
+  --> src/arch/x86_64/vga.rs:61:12
+   |
+61 | pub struct Writer {
+   |            ^^^^^^
+
+warning: associated items `new`, `write_byte`, `write_string`, `new_line`, and `clear_row` are never used
+   --> src/arch/x86_64/vga.rs:69:12
+    |
+ 67 | impl Writer {
+    | ----------- associated items in this implementation
+ 68 |     /// Create a new writer with default colors
+ 69 |     pub fn new() -> Writer {
+    |            ^^^
+...
+ 78 |     pub fn write_byte(&mut self, byte: u8) {
+    |            ^^^^^^^^^^
+...
+100 |     pub fn write_string(&mut self, s: &str) {
+    |            ^^^^^^^^^^^^
+...
+112 |     fn new_line(&mut self) {
+    |        ^^^^^^^^
+...
+127 |     fn clear_row(&mut self, row: usize) {
+    |        ^^^^^^^^^
+
+warning: function `init` is never used
+   --> src/arch/x86_64/vga.rs:161:8
+    |
+161 | pub fn init() {
+    |        ^^^^
+
+warning: function `puts` is never used
+   --> src/arch/x86_64/vga.rs:174:8
+    |
+174 | pub fn puts(s: &str) {
+    |        ^^^^
+
+warning: function `print` is never used
+   --> src/arch/x86_64/vga.rs:179:8
+    |
+179 | pub fn print(s: &str) {
+    |        ^^^^^
+
+warning: function `println` is never used
+   --> src/arch/x86_64/vga.rs:184:8
+    |
+184 | pub fn println(s: &str) {
+    |        ^^^^^^^
+
+warning: function `print_fmt` is never used
+   --> src/arch/x86_64/vga.rs:189:8
+    |
+189 | pub fn print_fmt(args: core::fmt::Arguments) {
+    |        ^^^^^^^^^
+
+warning: constant `PAGE_SIZE` is never used
+ --> src/arch/x86_64/paging.rs:8:11
+  |
+8 | pub const PAGE_SIZE: usize = 4096;
+  |           ^^^^^^^^^
+
+warning: constant `MT_NORMAL` is never used
+  --> src/arch/x86_64/paging.rs:11:11
+   |
+11 | pub const MT_NORMAL: u64 = 0;  // Normal memory
+   |           ^^^^^^^^^
+
+warning: constant `MT_DEVICE` is never used
+  --> src/arch/x86_64/paging.rs:12:11
+   |
+12 | pub const MT_DEVICE: u64 = 1;  // Device memory (uncacheable)
+   |           ^^^^^^^^^
+
+warning: associated items `map_range`, `enable`, and `is_enabled` are never used
+  --> src/arch/x86_64/paging.rs:34:12
+   |
+20 | impl Paging {
+   | ----------- associated items in this implementation
+...
+34 |     pub fn map_range(
+   |            ^^^^^^^^^
+...
+55 |     pub fn enable(&self) -> bool {
+   |            ^^^^^^
+...
+61 |     pub fn is_enabled() -> bool {
+   |            ^^^^^^^^^^
+
+warning: function `is_enabled` is never used
+  --> src/arch/x86_64/paging.rs:88:8
+   |
+88 | pub fn is_enabled() -> bool {
+   |        ^^^^^^^^^^
+
+warning: function `read_line` is never used
+   --> src/arch/x86_64/serial.rs:189:8
+    |
+189 | pub fn read_line() -> String {
+    |        ^^^^^^^^^
+
+warning: function `read_byte` is never used
+  --> src/arch/x86_64/console.rs:30:8
+   |
+30 | pub fn read_byte() -> u8 {
+   |        ^^^^^^^^^
+
+warning: function `read_line` is never used
+  --> src/arch/x86_64/console.rs:35:8
+   |
+35 | pub fn read_line() -> String {
+   |        ^^^^^^^^^
+
+warning: function `print_fmt` is never used
+  --> src/arch/x86_64/console.rs:48:8
+   |
+48 | pub fn print_fmt(args: fmt::Arguments) {
+   |        ^^^^^^^^^
+
+warning: variants `Ready`, `Running`, `Blocked`, and `Terminated` are never constructed
+ --> src/process.rs:6:5
+  |
+5 | pub enum ProcessState {
+  |          ------------ variants in this enum
+6 |     Ready,
+  |     ^^^^^
+7 |     Running,
+  |     ^^^^^^^
+8 |     Blocked,
+  |     ^^^^^^^
+9 |     Terminated,
+  |     ^^^^^^^^^^
+  |
+  = note: `ProcessState` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: field `0` is never read
+  --> src/process.rs:13:22
+   |
+13 | pub struct ProcessId(u64);
+   |            --------- ^^^
+   |            |
+   |            field in this struct
+   |
+   = help: consider removing this field
+   = note: `ProcessId` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: associated items `new` and `value` are never used
+  --> src/process.rs:16:12
+   |
+15 | impl ProcessId {
+   | -------------- associated items in this implementation
+16 |     pub fn new(id: u64) -> Self {
+   |            ^^^
+...
+20 |     pub fn value(&self) -> u64 {
+   |            ^^^^^
+
+warning: associated items `new` and `set_entry_point` are never used
+  --> src/process.rs:52:12
+   |
+51 | impl ProcessContext {
+   | ------------------- associated items in this implementation
+52 |     pub fn new() -> Self {
+   |            ^^^
+...
+68 |     pub fn set_entry_point(&mut self, entry: u64, stack_top: u64) {
+   |            ^^^^^^^^^^^^^^^
+
+warning: fields `pid`, `state`, `context`, `priority`, `stack_base`, and `stack_size` are never read
+  --> src/process.rs:78:9
+   |
+77 | pub struct ProcessControlBlock {
+   |            ------------------- fields in this struct
+78 |     pub pid: ProcessId,
+   |         ^^^
+79 |     pub state: ProcessState,
+   |         ^^^^^
+80 |     pub context: ProcessContext,
+   |         ^^^^^^^
+81 |     pub priority: u8,
+   |         ^^^^^^^^
+82 |     pub stack_base: u64,
+   |         ^^^^^^^^^^
+83 |     pub stack_size: usize,
+   |         ^^^^^^^^^^
+
+warning: associated function `new` is never used
+  --> src/process.rs:87:12
+   |
+86 | impl ProcessControlBlock {
+   | ------------------------ associated function in this implementation
+87 |     pub fn new(pid: ProcessId, entry_point: u64, stack_base: u64, stack_size: usize) -> Self {
+   |            ^^^
+
+warning: static `NEXT_PID` is never used
+   --> src/process.rs:102:8
+    |
+102 | static NEXT_PID: AtomicU64 = AtomicU64::new(1);
+    |        ^^^^^^^^
+
+warning: function `allocate_pid` is never used
+   --> src/process.rs:104:8
+    |
+104 | pub fn allocate_pid() -> ProcessId {
+    |        ^^^^^^^^^^^^
+
+warning: function `save_context` is never used
+   --> src/process.rs:109:15
+    |
+109 | pub unsafe fn save_context(context: *mut ProcessContext) {
+    |               ^^^^^^^^^^^^
+
+warning: function `restore_context` is never used
+   --> src/process.rs:128:15
+    |
+128 | pub unsafe fn restore_context(context: *const ProcessContext) -> ! {
+    |               ^^^^^^^^^^^^^^^
+
+warning: function `switch_to_user` is never used
+   --> src/process.rs:148:15
+    |
+148 | pub unsafe fn switch_to_user(entry: u64, stack_top: u64) -> ! {
+    |               ^^^^^^^^^^^^^^
+
+warning: multiple methods are never used
+   --> src/scheduler.rs:30:12
+    |
+ 15 | impl Scheduler {
+    | -------------- methods in this implementation
+...
+ 30 |     pub fn create_process(&self, entry_point: u64, stack_base: u64, stack_size: usize) -> u64 {
+    |            ^^^^^^^^^^^^^^
+...
+ 46 |     pub fn schedule(&self, current_context: Option<*mut ProcessControlBlock>) -> Option<&'static mut ProcessControlBlock> {
+    |            ^^^^^^^^
+...
+ 85 |     pub fn context_switch(&self, from: Option<*mut ProcessControlBlock>, to: *mut ProcessControlBlock) -> ! {
+    |            ^^^^^^^^^^^^^^
+...
+ 97 |     pub fn get_process_count(&self) -> usize {
+    |            ^^^^^^^^^^^^^^^^^
+...
+103 |     pub fn get_current_pid(&self) -> Option<u64> {
+    |            ^^^^^^^^^^^^^^^
+...
+109 |     pub fn yield_cpu(&self, current_pcb: *mut ProcessControlBlock) -> Option<&'static mut ProcessControlBlock> {
+    |            ^^^^^^^^^
+...
+119 |     pub fn exit_process(&self, pid: u64, _status: u64) {
+    |            ^^^^^^^^^^^^
+
+warning: enum `SyscallNumber` is never used
+  --> src/syscall.rs:10:10
+   |
+10 | pub enum SyscallNumber {
+   |          ^^^^^^^^^^^^^
+
+warning: struct `SyscallRegisters` is never constructed
+  --> src/syscall.rs:26:12
+   |
+26 | pub struct SyscallRegisters {
+   |            ^^^^^^^^^^^^^^^^
+
+warning: associated items `new`, `from_context`, and `to_context` are never used
+  --> src/syscall.rs:37:12
+   |
+36 | impl SyscallRegisters {
+   | --------------------- associated items in this implementation
+37 |     pub fn new() -> Self {
+   |            ^^^
+...
+50 |     pub fn from_context(context: &[u64; 16]) -> Self {
+   |            ^^^^^^^^^^^^
+...
+63 |     pub fn to_context(&self, context: &mut [u64; 16]) {
+   |            ^^^^^^^^^^
+
+warning: function `handle_syscall` is never used
+  --> src/syscall.rs:75:8
+   |
+75 | pub fn handle_syscall(regs: &mut SyscallRegisters) {
+   |        ^^^^^^^^^^^^^^
+
+warning: function `sys_write` is never used
+  --> src/syscall.rs:96:4
+   |
+96 | fn sys_write(regs: &mut SyscallRegisters) {
+   |    ^^^^^^^^^
+
+warning: function `sys_exit` is never used
+   --> src/syscall.rs:115:4
+    |
+115 | fn sys_exit(regs: &mut SyscallRegisters) {
+    |    ^^^^^^^^
+
+warning: function `sys_fork` is never used
+   --> src/syscall.rs:132:4
+    |
+132 | fn sys_fork(regs: &mut SyscallRegisters) {
+    |    ^^^^^^^^
+
+warning: function `sys_getpid` is never used
+   --> src/syscall.rs:140:4
+    |
+140 | fn sys_getpid(regs: &mut SyscallRegisters) {
+    |    ^^^^^^^^^^
+
+warning: function `sys_yield` is never used
+   --> src/syscall.rs:149:4
+    |
+149 | fn sys_yield(regs: &mut SyscallRegisters) {
+    |    ^^^^^^^^^
+
+warning: function `sys_ipc_send` is never used
+   --> src/syscall.rs:165:4
+    |
+165 | fn sys_ipc_send(regs: &mut SyscallRegisters) {
+    |    ^^^^^^^^^^^^
+
+warning: function `sys_ipc_receive` is never used
+   --> src/syscall.rs:193:4
+    |
+193 | fn sys_ipc_receive(regs: &mut SyscallRegisters) {
+    |    ^^^^^^^^^^^^^^^
+
+warning: function `sys_ipc_create_queue` is never used
+   --> src/syscall.rs:216:4
+    |
+216 | fn sys_ipc_create_queue(regs: &mut SyscallRegisters) {
+    |    ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `sys_ipc_destroy_queue` is never used
+   --> src/syscall.rs:228:4
+    |
+228 | fn sys_ipc_destroy_queue(regs: &mut SyscallRegisters) {
+    |    ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `syscall_entry` is never used
+   --> src/syscall.rs:240:15
+    |
+240 | pub unsafe fn syscall_entry() -> ! {
+    |               ^^^^^^^^^^^^^
+
+warning: function `init_exception_vectors` is never used
+ --> src/exceptions.rs:5:15
+  |
+5 | pub unsafe fn init_exception_vectors() {
+  |               ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `handle_svc_exception` is never used
+  --> src/exceptions.rs:11:8
+   |
+11 | pub fn handle_svc_exception() {
+   |        ^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `MAX_MESSAGE_SIZE` is never used
+ --> src/ipc.rs:5:11
+  |
+5 | pub const MAX_MESSAGE_SIZE: usize = 256;
+  |           ^^^^^^^^^^^^^^^^
+
+warning: constant `MAX_QUEUE_LENGTH` is never used
+ --> src/ipc.rs:6:11
+  |
+6 | pub const MAX_QUEUE_LENGTH: usize = 10;
+  |           ^^^^^^^^^^^^^^^^
+
+warning: fields `sender`, `receiver`, `data`, and `msg_type` are never read
+  --> src/ipc.rs:10:9
+   |
+ 9 | pub struct Message {
+   |            ------- fields in this struct
+10 |     pub sender: u64,      // PID of sender
+   |         ^^^^^^
+11 |     pub receiver: u64,    // PID of receiver
+   |         ^^^^^^^^
+12 |     pub data: Vec<u8>,    // Message data
+   |         ^^^^
+13 |     pub msg_type: u32,    // Message type (user-defined)
+   |         ^^^^^^^^
+   |
+   = note: `Message` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: associated items `new` and `size` are never used
+  --> src/ipc.rs:17:12
+   |
+16 | impl Message {
+   | ------------ associated items in this implementation
+17 |     pub fn new(sender: u64, receiver: u64, data: &[u8], msg_type: u32) -> Self {
+   |            ^^^
+...
+26 |     pub fn size(&self) -> usize {
+   |            ^^^^
+
+warning: fields `queue` and `max_length` are never read
+  --> src/ipc.rs:32:5
+   |
+31 | pub struct MessageQueue {
+   |            ------------ fields in this struct
+32 |     queue: UnsafeCell<VecDeque<Message>>,
+   |     ^^^^^
+33 |     max_length: usize,
+   |     ^^^^^^^^^^
+
+warning: multiple associated items are never used
+  --> src/ipc.rs:39:18
+   |
+38 | impl MessageQueue {
+   | ----------------- associated items in this implementation
+39 |     pub const fn new(max_length: usize) -> Self {
+   |                  ^^^
+...
+46 |     pub fn send(&self, message: Message) -> Result<(), &'static str> {
+   |            ^^^^
+...
+63 |     pub fn receive(&self) -> Option<Message> {
+   |            ^^^^^^^
+...
+70 |     pub fn peek(&self) -> Option<&'static Message> {
+   |            ^^^^
+...
+77 |     pub fn is_empty(&self) -> bool {
+   |            ^^^^^^^^
+...
+84 |     pub fn len(&self) -> usize {
+   |            ^^^
+...
+91 |     pub fn clear(&self) {
+   |            ^^^^^
+
+warning: multiple methods are never used
+   --> src/ipc.rs:118:12
+    |
+105 | impl IPCManager {
+    | --------------- methods in this implementation
+...
+118 |     pub fn create_queue(&self, pid: u64) -> Result<(), &'static str> {
+    |            ^^^^^^^^^^^^
+...
+132 |     pub fn remove_queue(&self, pid: u64) -> Result<(), &'static str> {
+    |            ^^^^^^^^^^^^
+...
+145 |     pub fn send_message(&self, receiver: u64, data: &[u8], msg_type: u32) -> Result<(), &'static str> {
+    |            ^^^^^^^^^^^^
+...
+160 |     pub fn receive_message(&self, receiver: u64, buffer: *mut u8, buffer_size: usize, msg_type: u32) -> Result<usize, &'static str> {
+    |            ^^^^^^^^^^^^^^^
+...
+196 |     pub fn peek_message(&self, receiver: u64) -> Option<&'static Message> {
+    |            ^^^^^^^^^^^^
+...
+208 |     pub fn has_messages(&self, receiver: u64) -> bool {
+    |            ^^^^^^^^^^^^
+...
+220 |     pub fn queue_length(&self, receiver: u64) -> usize {
+    |            ^^^^^^^^^^^^
+
+warning: creating a shared reference to mutable static
+  --> src/allocator.rs:18:24
+   |
+18 |         let heap_ptr = &HEAP as *const [u8; HEAP_SIZE] as *const u8 as usize;
+   |                        ^^^^^ shared reference to mutable static
+   |
+   = note: shared references to mutable statics are dangerous; it's undefined behavior if the static is mutated or if a mutable reference is created for it while the shared reference lives
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+   = note: `#[warn(static_mut_refs)]` (part of `#[warn(rust_2024_compatibility)]`) on by default
+help: use `&raw const` instead to create a raw pointer
+   |
+18 |         let heap_ptr = &raw const HEAP as *const [u8; HEAP_SIZE] as *const u8 as usize;
+   |                         +++++++++
+
+warning: `x86_64_port` (lib) generated 67 warnings (run `cargo fix --lib -p x86_64_port` to apply 4 suggestions)
+    Finished `release` profile [optimized] target(s) in 0.05s
+Assembling UEFI boot code...
+../../../src/arch/x86_64/uefi_boot.asm:45: warning: attempt to initialize memory in BSS section `.bss': ignored [-w+other]
+../../../src/arch/x86_64/uefi_boot.asm:47: warning: attempt to initialize memory in BSS section `.bss': ignored [-w+other]
+Extracting object files...
+Linking kernel...
+ld: warning: uefi_boot.o: missing .note.GNU-stack section implies executable stack
+ld: NOTE: This behaviour is deprecated and will be removed in a future version of the linker
+ld: warning: kernel.elf has a LOAD segment with RWX permissions
+Creating flat binary...
+Successfully built kernel.flat for UEFI bootloader
+Size: 166336 bytes

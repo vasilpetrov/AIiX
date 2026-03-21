@@ -1,0 +1,39 @@
+# Build artifacts
+*.flat
+*.elf
+*.o
+*.a
+*.bin
+*.img
+*.iso
+
+# Rust build artifacts
+/target/
+**/target/
+Cargo.lock
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+tmp/
+temp/
+
+# Kernel specific
+x86_64_port/target/
+x86_64_port/kernel.flat
+x86_64_port/kernel.elf
+x86_64_port/*.o
+x86_64_port/uefi_boot.o
+
+# Simple AIX
+simple_aix/target/
+simple_aix/Cargo.lock

@@ -1,0 +1,106 @@
+Phase 5: File Manipulation & Comparison - DEMONSTRATION
+=======================================================
+
+When the AIiX kernel boots, it now automatically tests Phase 4 & 5 commands:
+
+=== AIiX Kernel Initialization Complete ===
+=== Testing Commands (Phases 4 & 5) ===
+
+Phase 4: Text Processing Utilities
+-----------------------------------
+1. Testing 'wc' command:
+   wc /test_log.txt
+   11  66  605 /test_log.txt
+
+2. Testing 'tail -n 5' command:
+   tail -n 5 /test_log.txt
+   ... (5 lines shown)
+
+3. Testing 'grep ERROR' command:
+   grep ERROR /sample_text.txt
+   ERROR: Something went wrong at line 42.
+
+Phase 5: File Manipulation & Comparison
+----------------------------------------
+4. Testing 'diff' command:
+   diff /file1.txt /file2.txt
+   --- /file1.txt
+   +++ /file2.txt
+   @@ -1,5 +1,6 @@
+   -Line 1: This is the first file
+   +Line 1: This is the second file
+   -Line 5: This line is unique to file1
+   +Line 5: This line is unique to file2
+   +Line 6: Added extra line here
+
+5. Testing 'diff -q' command (brief):
+   diff -q /file1.txt /file2.txt
+   Files differ
+
+6. Testing 'sort' command:
+   sort /unsorted.txt
+   apple
+   banana
+   cherry
+   date
+   elderberry
+   fig
+   grape
+
+7. Testing 'sort -r' command (reverse):
+   sort -r /unsorted.txt
+   grape
+   fig
+   elderberry
+   date
+   cherry
+   banana
+   apple
+
+8. Testing 'sort -n' command (numeric):
+   sort -n /numbers.txt
+   1
+   5
+   10
+   25
+   50
+   75
+   100
+
+9. Testing 'uniq' command:
+   uniq /with_duplicates.txt
+   apple
+   banana
+   cherry
+   date
+   elderberry
+   fig
+   grape
+
+10. Testing 'uniq -c' command (count):
+    uniq -c /with_duplicates.txt
+       2 apple
+       1 banana
+       3 cherry
+       1 date
+       1 elderberry
+       2 fig
+       1 grape
+
+=== Test Summary ===
+Phase 4:
+✅ tail command: -n option working
+✅ wc command: line/word/byte counts working
+✅ grep command: pattern matching with options
+
+Phase 5:
+✅ diff command: file comparison with unified format
+✅ sort command: alphabetical/numeric sorting with reverse
+✅ uniq command: duplicate handling with count option
+
+All commands implemented successfully!
+
+=== Starting Interactive Shell ===
+Type 'help' for available commands
+
+/ $

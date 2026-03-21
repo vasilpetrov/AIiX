@@ -1,0 +1,34 @@
+[package]
+name = "x86_64_port"
+version = "1.0.5"
+edition = "2021"
+
+[features]
+default = []
+btrfs = []
+
+[workspace]
+
+[lib]
+name = "kernel"
+crate-type = ["staticlib"]
+
+[dependencies]
+# bootloader = "0.9.27"
+x86_64 = { version = "0.14.13", default-features = false }
+spin = "0.9.8"
+lazy_static = { version = "1.4.0", features = ["spin_no_std"] }
+buddy_system_allocator = "0.9.1"
+
+
+[profile.dev]
+panic = "abort"
+opt-level = 0
+debug = true
+
+[profile.release]
+panic = "abort"
+opt-level = "z"
+lto = true
+codegen-units = 1
+debug = false

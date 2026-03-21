@@ -1,0 +1,15 @@
+[build]
+target = "aarch64-unknown-none"
+rustflags = ["-C", "link-arg=-Tlinker.ld"]
+
+[target.aarch64-unknown-none]
+rustflags = [
+    "-C", "link-arg=-Tlinker.ld",
+    "-C", "link-arg=-nostartfiles",
+    "-C", "link-arg=-nodefaultlibs",
+    "-C", "link-arg=-nostdlib",
+]
+
+[unstable]
+build-std = ["core", "alloc"]
+build-std-features = ["compiler-builtins-mem"]

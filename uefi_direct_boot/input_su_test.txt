@@ -1,0 +1,6 @@
+id
+su user
+id
+exit
+id
+exit

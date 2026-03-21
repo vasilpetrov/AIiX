@@ -2,7 +2,7 @@
 
 ## 🚀 Modern x86_64 OS with Professional Shell
 
-**AIiX** is a modern microkernel operating system originally built for ARM64 Raspberry Pi 4, now **fully ported to x86_64 with UEFI boot support**. The system features a **professional bash-like shell** with **20 commands, tab completion, filesystem, environment variables, and system management**.
+**AIiX** is a modern microkernel operating system built for **x86_64 with UEFI boot support**. The system features a **professional bash-like shell** with **31 commands, tab completion, filesystem, environment variables, and system management**.
 
 ## 📊 System Overview
 

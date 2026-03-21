@@ -262,11 +262,11 @@ impl Aish {
                 // Apply sorting
                 if sort_by_time {
                     // Sort by modification time (not implemented in current FS API)
-                    // For now, sort alphabetically
-                    sorted_entries.sort_by(|a, b| a.data.cmp(&b.data));
+                    // For now, sort alphabetically by name
+                    sorted_entries.sort_by(|a, b| a.name.cmp(&b.name));
                 } else {
-                    // Sort alphabetically by default
-                    sorted_entries.sort_by(|a, b| a.data.cmp(&b.data));
+                    // Sort alphabetically by name by default
+                    sorted_entries.sort_by(|a, b| a.name.cmp(&b.name));
                 }
 
                 // Apply reverse if requested
@@ -278,8 +278,25 @@ impl Aish {
                 if long_format {
                     // Long format listing
                     for entry in sorted_entries {
+                        // Get basename from full path
+                        let full_name = &entry.name;
+                        let name = if let Some(last_slash) = full_name.rfind('/') {
+                            if last_slash == full_name.len() - 1 {
+                                // Trailing slash, get parent directory name
+                                let parent = &full_name[..last_slash];
+                                if let Some(prev_slash) = parent.rfind('/') {
+                                    &parent[prev_slash + 1..]
+                                } else {
+                                    parent
+                                }
+                            } else {
+                                &full_name[last_slash + 1..]
+                            }
+                        } else {
+                            full_name
+                        };
+
                         // Skip hidden files if not showing all
-                        let name = String::from_utf8_lossy(&entry.data);
                         if !show_all && name.starts_with('.') {
                             continue;
                         }
@@ -308,8 +325,8 @@ impl Aish {
                             if (mode & 0o001) != 0 { 'x' } else { '-' },
                         );
 
-                        // Format size
-                        let size = entry.size;
+                        // Format size - use data length since size field may not be set correctly
+                        let size = entry.data.len();
                         let size_str = if human_readable && size >= 1024 {
                             let kb = size as f64 / 1024.0;
                             if kb >= 1024.0 {
@@ -337,8 +354,25 @@ impl Aish {
                     let mut count = 0;
 
                     for entry in sorted_entries {
+                        // Get basename from full path
+                        let full_name = &entry.name;
+                        let name = if let Some(last_slash) = full_name.rfind('/') {
+                            if last_slash == full_name.len() - 1 {
+                                // Trailing slash, get parent directory name
+                                let parent = &full_name[..last_slash];
+                                if let Some(prev_slash) = parent.rfind('/') {
+                                    &parent[prev_slash + 1..]
+                                } else {
+                                    parent
+                                }
+                            } else {
+                                &full_name[last_slash + 1..]
+                            }
+                        } else {
+                            full_name
+                        };
+
                         // Skip hidden files if not showing all
-                        let name = String::from_utf8_lossy(&entry.data);
                         if !show_all && name.starts_with('.') {
                             continue;
                         }

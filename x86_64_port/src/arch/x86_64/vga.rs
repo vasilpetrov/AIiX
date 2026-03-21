@@ -1,5 +1,5 @@
 //! VGA text mode driver for x86_64
-//! Port of AArch64 UART driver to x86_64 VGA
+//! VGA text mode driver for x86_64
 
 use core::fmt;
 use lazy_static::lazy_static;

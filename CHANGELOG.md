@@ -43,8 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - **Complete AIiX system** - Initial Git commit with full functionality
 - **x86_64 port** - UEFI boot support with serial and VGA console
-- **ARM64 support** - Raspberry Pi 4 compatibility
-- **Full shell** - 20+ commands including grep, tail, wc, diff, sort, uniq
+- **Full shell** - 31 commands including grep, tail, wc, diff, sort, uniq
 - **Access control** - User/group permissions with POSIX compliance
 - **BTRFS filesystem** - Advanced filesystem implementation
 - **Kernel infrastructure** - IPC, scheduler, syscalls, memory management

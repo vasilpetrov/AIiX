@@ -33,6 +33,10 @@ pub use interface::*;
 pub fn init() -> Result<(), &'static str> {
     crate::arch::console::write_line("Initializing network subsystem...");
 
+    // Initialize ARP cache (MUST be before interface initialization)
+    arp::init_arp_cache();
+    crate::arch::console::write_line("ARP cache initialized");
+
     // Initialize PCI bus enumeration
     match pci::init() {
         Ok(()) => {
@@ -68,10 +72,6 @@ pub fn init() -> Result<(), &'static str> {
     // Initialize DNS resolver
     dns::init_dns_resolver();
     crate::arch::console::write_line("DNS resolver initialized");
-
-    // Initialize ARP cache
-    arp::init_arp_cache();
-    crate::arch::console::write_line("ARP cache initialized");
 
     Ok(())
 }

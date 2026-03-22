@@ -906,6 +906,37 @@ impl E1000Driver {
 
     /// Transmit a packet using descriptor rings
     pub fn transmit_packet(&mut self, packet: &[u8]) -> Result<(), &'static str> {
+        crate::arch::console::write_line(&format!(
+            "E1000: transmit_packet called, {} bytes",
+            packet.len()
+        ));
+
+        // Debug: Show first 14 bytes (Ethernet header)
+        if packet.len() >= 14 {
+            crate::arch::console::write_line(&format!(
+                "E1000: Ethernet header: {:02X?}",
+                &packet[0..14]
+            ));
+
+            // Parse destination MAC (first 6 bytes)
+            let dest_mac = &packet[0..6];
+            crate::arch::console::write_line(&format!(
+                "E1000: Destination MAC: {:02X}:{:02X}:{:02X}:{:02X}:{:02X}:{:02X}",
+                dest_mac[0], dest_mac[1], dest_mac[2], dest_mac[3], dest_mac[4], dest_mac[5]
+            ));
+
+            // Parse source MAC (next 6 bytes)
+            let src_mac = &packet[6..12];
+            crate::arch::console::write_line(&format!(
+                "E1000: Source MAC: {:02X}:{:02X}:{:02X}:{:02X}:{:02X}:{:02X}",
+                src_mac[0], src_mac[1], src_mac[2], src_mac[3], src_mac[4], src_mac[5]
+            ));
+
+            // Parse EtherType (next 2 bytes)
+            let ethertype = u16::from_be_bytes([packet[12], packet[13]]);
+            crate::arch::console::write_line(&format!("E1000: EtherType: 0x{:04X}", ethertype));
+        }
+
         if packet.len() > 2048 {
             return Err("Packet too large");
         }
@@ -919,6 +950,7 @@ impl E1000Driver {
             // Check again
             let next_tail = (self.tx_tail + 1) % self.descriptor_ring_size;
             if next_tail == self.tx_head {
+                crate::arch::console::write_line("E1000: No free transmit descriptors");
                 return Err("No free transmit descriptors");
             }
         }
@@ -944,6 +976,11 @@ impl E1000Driver {
         // Update statistics
         self.stats.tx_packets += 1;
         self.stats.tx_bytes += packet.len() as u64;
+
+        crate::arch::console::write_line(&format!(
+            "E1000: Packet queued for transmission, TX tail: {}",
+            self.tx_tail
+        ));
 
         Ok(())
     }
@@ -1023,11 +1060,15 @@ impl E1000Driver {
         // Check if we have a received packet
         let next_head = (self.rx_head + 1) % self.descriptor_ring_size;
         if next_head == self.rx_tail {
+            crate::arch::console::write_line(
+                "E1000: receive_packet: No packets available (ring empty)",
+            );
             return None; // No packets available
         }
 
         // Check if descriptor is done
         if (rx_desc[self.rx_head].status as u32 & e1000_registers::RXD_STAT_DD) == 0 {
+            crate::arch::console::write_line("E1000: receive_packet: Descriptor not ready");
             return None; // Descriptor not ready
         }
 
@@ -1068,6 +1109,8 @@ impl E1000Driver {
         // Update statistics
         self.stats.rx_packets += 1;
         self.stats.rx_bytes += packet_len as u64;
+
+        crate::arch::console::write_line(&format!("E1000: Received packet: {} bytes", packet_len));
 
         // Recycle the descriptor
         rx_desc[self.rx_head].status = 0;

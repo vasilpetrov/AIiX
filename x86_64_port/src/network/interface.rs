@@ -66,6 +66,13 @@ impl NetworkInterface {
 
     /// Initialize the network interface with smoltcp
     pub fn init(&mut self) -> Result<(), &'static str> {
+        // In no_std environment, we can't use catch_unwind
+        // We'll rely on proper error handling instead
+        self._init_inner()
+    }
+
+    /// Inner initialization method
+    fn _init_inner(&mut self) -> Result<(), &'static str> {
         if self.name == "lo" {
             // Loopback interface configuration
             crate::arch::console::write_line("  Type: Loopback");
@@ -79,7 +86,9 @@ impl NetworkInterface {
             // Configure loopback IP address (127.0.0.1/8)
             let loopback_ip = IpCidr::new(IpAddress::v4(127, 0, 0, 1), 8);
             iface.update_ip_addrs(|addrs| {
-                addrs.push(loopback_ip).unwrap();
+                if let Err(_) = addrs.push(loopback_ip) {
+                    crate::arch::console::write_line("  ⚠️  Failed to add loopback IP address");
+                }
             });
 
             // Loopback doesn't need a gateway
@@ -112,15 +121,16 @@ impl NetworkInterface {
             // Configure default IP address (DHCP would set this later)
             let default_ip = IpCidr::new(IpAddress::v4(10, 0, 2, 15), 24); // QEMU default
             iface.update_ip_addrs(|addrs| {
-                addrs.push(default_ip).unwrap();
+                if let Err(_) = addrs.push(default_ip) {
+                    crate::arch::console::write_line("  ⚠️  Failed to add default IP address");
+                }
             });
 
             // Set default gateway (QEMU default)
             let default_gateway = Ipv4Address::new(10, 0, 2, 2);
-            iface
-                .routes_mut()
-                .add_default_ipv4_route(default_gateway)
-                .unwrap();
+            if let Err(_) = iface.routes_mut().add_default_ipv4_route(default_gateway) {
+                crate::arch::console::write_line("  ⚠️  Failed to add default route");
+            }
 
             self.iface = Some(iface);
             self.sockets = Some(SocketSet::new(Vec::new()));

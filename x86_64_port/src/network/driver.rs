@@ -5,6 +5,7 @@
 
 use alloc::collections::VecDeque;
 use alloc::format;
+use alloc::string::{String, ToString};
 use alloc::vec;
 use alloc::vec::Vec;
 use core::mem;
@@ -492,7 +493,7 @@ impl E1000Driver {
             tx_tail: 0,
             rx_head: 0,
             rx_tail: 0,
-            descriptor_ring_size: 64, // 64 descriptors per ring
+            descriptor_ring_size: 16, // Reduced from 64 to 16 to save memory
             // Interrupt fields
             interrupt_enabled: false,
             interrupt_stats: InterruptStats::default(),

@@ -119,6 +119,9 @@ pub trait NetworkDriver: Device {
 
     /// Reset the device
     fn reset(&mut self);
+
+    /// Poll for interrupts and process packets
+    fn poll(&mut self) -> bool;
 }
 
 /// Device statistics
@@ -208,6 +211,15 @@ impl NetworkDriver for DriverType {
             DriverType::VirtioNet(driver) => driver.reset(),
             DriverType::Loopback(driver) => driver.reset(),
             DriverType::Unknown => (),
+        }
+    }
+
+    fn poll(&mut self) -> bool {
+        match self {
+            DriverType::E1000(driver) => driver.poll(),
+            DriverType::VirtioNet(driver) => false, // Not implemented for virtio-net
+            DriverType::Loopback(driver) => false,  // Loopback doesn't need polling
+            DriverType::Unknown => false,
         }
     }
 }
@@ -1112,6 +1124,10 @@ impl NetworkDriver for E1000Driver {
         crate::arch::console::write_line("E1000: Resetting device");
         self.reset_device();
     }
+
+    fn poll(&mut self) -> bool {
+        self.poll()
+    }
 }
 
 impl Device for E1000Driver {
@@ -1201,6 +1217,10 @@ impl NetworkDriver for VirtioNetDriver {
     fn reset(&mut self) {
         // TODO: Implement device reset
         crate::arch::console::write_line("Virtio-net: Resetting device");
+    }
+
+    fn poll(&mut self) -> bool {
+        false // Virtio-net doesn't have interrupt polling implemented yet
     }
 }
 
@@ -1300,6 +1320,10 @@ impl NetworkDriver for LoopbackDriver {
     fn reset(&mut self) {
         self.receive_queue.clear();
         crate::arch::console::write_line("Loopback: Clearing receive queue");
+    }
+
+    fn poll(&mut self) -> bool {
+        false // Loopback doesn't need interrupt polling
     }
 }
 
